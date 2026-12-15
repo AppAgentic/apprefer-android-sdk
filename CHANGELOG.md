@@ -1,3 +1,8 @@
+## 0.14.2
+
+- `AppRefer.setTrackingConsentState(AppReferTrackingConsent)` records an explicit Android choice, including `UNDETERMINED` for a user who hasn't answered yet. Undetermined and denied send no GAID, use first-party matching only and are never forwarded to ad networks. `setTrackingConsent(Boolean?)` is unchanged (`null` still restores legacy collection).
+- Matches Flutter and React Native 0.14.2; iOS receives the version parity bump only (it reads ATT).
+
 ## 0.14.1
 
 - Select the longest returned Play free trial on the chosen base plan, then the cheapest introductory offer, falling back to the regular base plan.
