@@ -1,5 +1,8 @@
 package com.apprefer.sdk
 
+/** A truthful Android tracking choice. An unanswered choice is not a denial. */
+enum class AppReferTrackingConsent(val wire: String) { UNDETERMINED("undetermined"), DENIED("denied"), GRANTED("granted") }
+
 /** Shared with AppRefer Billing. Null retains Android's legacy routing. */
 object TrackingConsent {
     fun mapped(granted: Boolean?): String? = granted?.let { if (it) "granted" else "denied" }
