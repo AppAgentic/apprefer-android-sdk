@@ -207,7 +207,7 @@ Then add the dependency:
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.AppAgentic:apprefer-android-sdk:0.9.3")
+    implementation("com.github.AppAgentic:apprefer-android-sdk:0.15.0")
 }
 ```
 

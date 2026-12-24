@@ -362,7 +362,9 @@ object AppRefer {
         currency: String? = null,
         callback: AppReferCallback<Unit>? = null,
     ) {
-        scope.launch {
+        // Undispatched: who and when is captured before this call returns, so an account switch right
+        // after it can't take the event with it. Only the storage and network work changes thread.
+        scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             try {
                 trackEvent(eventName, properties, revenue, currency)
                 safelyRun { callback?.onResult(Unit) }
