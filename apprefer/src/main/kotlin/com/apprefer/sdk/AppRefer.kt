@@ -322,15 +322,20 @@ object AppRefer {
         if (stoppedByReset) return AppReferEventResult.DROPPED
         val userId = s.storage.getUserId() // captured before dispatcher hop
         val eventEpoch = s.events.generationSnapshot()
+        // Only a stamp is queued with the event; the credential is added at send time while it is current.
+        // Taken now, with the user id, so an account switch meanwhile can't move the event to the next account.
+        val stamp = safely<Any?>(null) { com.apprefer.sdk.engagement.AppReferEngagement.eventStamp(eventName, s.apiKey) }
+        val trackedAt = System.currentTimeMillis()
         return withContext(Dispatchers.IO) { safely(AppReferEventResult.DROPPED) {
         val deviceId = s.storage.getDeviceId() ?: return@safely AppReferEventResult.DROPPED
         val body = linkedMapOf<String, Any?>("device_id" to deviceId, "event_name" to eventName)
+        body["tracked_at"] = trackedAt
+        body.putAll(s.deviceInfo.appVersionFields())
         if (!eventName.startsWith("_")) userId?.let { body["app_user_id"] = it }
         properties?.let { body["properties"] = it }
         revenue?.let { body["revenue"] = it }
         currency?.let { body["currency"] = it }
-        // Only a stamp is queued with the event; the credential is added at send time while it is current.
-        com.apprefer.sdk.engagement.AppReferEngagement.eventStamp(eventName, s.apiKey)?.let { body[ENGAGEMENT_STAMP] = it }
+        stamp?.let { body[ENGAGEMENT_STAMP] = it }
         s.events.enqueue(body, eventEpoch)
     } }
     }

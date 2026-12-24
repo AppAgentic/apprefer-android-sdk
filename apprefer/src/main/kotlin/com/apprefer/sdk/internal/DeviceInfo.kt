@@ -15,6 +15,22 @@ import java.util.TimeZone
  */
 internal class DeviceInfo(private val context: Context, private val logger: Logger) {
 
+    /**
+     * The running app's version and build, saved with every event when it is tracked, so an event
+     * sent later (offline, retried, after an update) still says which version it happened on.
+     * Read once; a failed read is tried again on the next event.
+     */
+    fun appVersionFields(): Map<String, String> = version ?: safely(emptyMap<String, String>()) {
+        @Suppress("DEPRECATION")
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        buildMap {
+            info?.versionName?.takeIf { it.isNotEmpty() }?.let { put("app_version", it) }
+            info?.longVersionCodeCompat()?.takeIf { it > 0 }?.let { put("app_build", it.toString()) }
+        }.also { version = it }
+    }
+
+    @Volatile private var version: Map<String, String>? = null
+
     /** Returns a map safe to pass straight into [JsonCodec] — all values are strings, ints, booleans. */
     fun collect(): Map<String, Any?> = safely(mapOf<String, Any?>("platform" to "android")) {
         val pkgInfo: PackageInfo? = safely<PackageInfo?>(null) {

@@ -1,3 +1,7 @@
+## 0.15.0 (candidate, not published)
+
+- Every event now carries the app version and build it happened on (`app_version`, `app_build`). They are saved with the event when it is tracked, so one sent later, after the app was updated, keeps its original version. Left out when unknown. Nothing to change in your app.
+
 ## 0.14.1
 
 - Select the longest returned Play free trial on the chosen base plan, then the cheapest introductory offer, falling back to the regular base plan.
