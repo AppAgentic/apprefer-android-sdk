@@ -72,12 +72,25 @@ object AppRefer {
     private var pendingConsentSet = false
     private var pendingConsent: String? = null
 
-    /** Persist the Android app's choice. Null restores legacy behaviour. May precede configure. */
+    /**
+     * Persist the Android app's choice. Null restores legacy behaviour, including advertising ID
+     * collection; use [setTrackingConsentState] with UNDETERMINED for an unanswered choice.
+     * May precede configure.
+     */
     @JvmStatic
-    fun setTrackingConsent(granted: Boolean?) {
+    fun setTrackingConsent(granted: Boolean?) = storeTrackingConsent(TrackingConsent.mapped(granted))
+
+    /**
+     * Record an explicit Android choice before or after configure, including an unanswered one.
+     * Undetermined and denied prevent advertising ID collection and ad-network forwarding.
+     */
+    @JvmStatic
+    fun setTrackingConsentState(state: AppReferTrackingConsent) = storeTrackingConsent(state.wire)
+
+    private fun storeTrackingConsent(value: String?) {
         synchronized(this) {
             pendingConsentSet = true
-            pendingConsent = TrackingConsent.mapped(granted)
+            pendingConsent = value
             safelyRun { state?.storage?.setTrackingConsent(pendingConsent) }
         }
         trackingConsentDidChange()
