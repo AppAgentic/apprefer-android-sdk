@@ -79,6 +79,20 @@ class SDK091Test {
             restarted.clear()
         } finally { f.close() }
     }
+    @Test fun callbackEventKeepsTheAccountItWasTrackedUnder() = runBlocking {
+        val f = Fixture()
+        try {
+            f.status = 200; AppRefer.setUserId("A")
+            val done = kotlinx.coroutines.CompletableDeferred<Unit>()
+            AppRefer.trackEvent("signup", null, null, null, object : AppReferCallback<Unit> {
+                override fun onResult(result: Unit) { done.complete(Unit) }
+                override fun onError(error: Throwable) { done.completeExceptionally(error) }
+            })
+            AppRefer.setUserId("B"); done.await()
+            assertEquals("A", f.calls.single { it["event_name"] == "signup" }["app_user_id"])
+            assertTrue(f.calls.single { it["event_name"] == "signup" }["tracked_at"] is Number)
+        } finally { f.close() }
+    }
     @Test fun anonymousAndInternalEventsOmitIdentity() = runBlocking {
         val f = Fixture()
         try {

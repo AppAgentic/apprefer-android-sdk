@@ -25,5 +25,5 @@ class SDK0142Test {
         assertNull(AppRefer.currentTrackingConsent())
     }
 
-    @Test fun versionIs0142() { assertEquals("0.14.2", APPREFER_SDK_VERSION) }
+    @Test fun versionIs0150() { assertEquals("0.15.0", APPREFER_SDK_VERSION) }
 }
