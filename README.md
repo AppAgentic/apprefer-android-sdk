@@ -207,7 +207,7 @@ Then add the dependency:
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.AppAgentic:apprefer-android-sdk:0.15.0")
+    implementation("com.github.AppAgentic:apprefer-android-sdk:0.16.0")
 }
 ```
 
@@ -367,14 +367,14 @@ A paying user is never locked out because AppRefer is down:
 - The rejected list has no size limit: an entry leaves it only once AppRefer records that purchase.
 - Who opened each purchase sheet is saved first (the sheet doesn't open if that fails), so a purchase delivered later without an account token goes to whoever started the oldest intent for that product (earliest start time). Renewals (order ids ending `..N`) never match or use up an intent on any path; a renewal returned to the open purchase sheet settles it without its intent. Intents leave only on a definitive outcome (recorded, durably queued, archived, or a store result of USER_CANCELED, ITEM_UNAVAILABLE, DEVELOPER_ERROR, FEATURE_NOT_SUPPORTED, BILLING_UNAVAILABLE or ITEM_ALREADY_OWNED), never by age or on ambiguous errors.
 - If the saved intents are malformed, entries that still decode are kept, the raw original is set aside (`purchase_intents.*.corrupt`) and an intents-lost marker is saved. Untagged purchases then stay open for up to 48 hours from when they were made or when the intents were lost, whichever is earlier (inside Google's 3-day acknowledgement window, retried on foreground), then go to the current user with a support note (logged, and on the rejected entry if AppRefer refuses it). The marker clears once nothing is waiting on it and it is 48 hours old.
-- Only `restorePurchases()` may move a purchase that belongs to another app user to the current one (it sends `"restore": true`); purchases and Play's purchase listener never do.
+- `restorePurchases()` may move any purchase to the current user (it sends `"restore": true`). A purchase started in the app also sends `"purchase": true`: a new transaction after the previous period ended may move ownership to that buyer. Play's purchase listener and automatic renewals never move ownership.
 - `logOut()` keeps any anonymous-to-user merge that hasn't reached AppRefer yet; waiting merges are sent in order.
 - If the billing identity can't be read from storage, the SDK answers from Google Play alone and never mints a replacement id.
 - The Play connection uses `enableAutoServiceReconnection()` plus a retried first connection.
 
 ### Migrating from RevenueCat
 
-**No RevenueCat data export is needed.** On first billing configure for each install and user, AppRefer imports the store's active purchases in the background, including already-acknowledged Google Play purchases. Logging in as a new user runs the import for that user. Each purchase is sent without `restore: true`, so it fills unowned purchases and records state without transferring purchases already owned by another user. The completion flag is saved only after every purchase is accepted or durably queued for retry. Migration never finishes, acknowledges or consumes a purchase on device; retry uploads use the same rule. Purchases older than 24 hours update state without an ad conversion. Keep the same app user IDs and configure store notifications for renewals.
+**No RevenueCat data export is needed.** On first billing configure for each install and user, AppRefer imports the store's active purchases in the background, including already-acknowledged Google Play purchases. Logging in as a new user runs the import for that user. Each purchase is sent without `restore: true` or `purchase: true`, so it fills unowned purchases and records state without transferring purchases already owned by another user. The completion flag is saved only after every purchase is accepted or durably queued for retry. Migration never finishes, acknowledges or consumes a purchase on device; retry uploads use the same rule. Purchases older than 24 hours update state without an ad conversion. Keep the same app user IDs and configure store notifications for renewals.
 
 | RevenueCat | AppRefer Billing |
 |---|---|

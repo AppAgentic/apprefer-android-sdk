@@ -21,7 +21,7 @@ class BillingApiClientTest {
         assertEquals("POST", r.method)
         assertEquals("$base/api/billing/v1/customers", r.url)
         assertEquals("pk_live_x", r.headers["X-AppRefer-Key"])
-        assertEquals("0.15.0", r.headers["X-SDK-Version"])
+        assertEquals("0.16.0", r.headers["X-SDK-Version"])
         assertEquals("application/json", r.headers["Content-Type"])
         val body = JSONObject(r.body!!)
         assertEquals("user_1", body.getString("appUserId"))
@@ -176,13 +176,18 @@ class BillingApiClientTest {
     }
 
     @Test
-    fun purchaseSendsRestoreOnlyWhenAsked() {
+    fun purchaseSendsRestoreAndPurchaseIntentOnlyWhenAsked() {
         val plain = JSONObject(BillingApiClient.makeRequest(BillingEndpoint.Purchase("u", null, "tok", "p", ProductTypes.SUBSCRIPTION, emptyMap()), base, "pk").body!!)
         assertFalse(plain.has("restore"))
+        assertFalse(plain.has("purchase"))
         val restore = JSONObject(
             BillingApiClient.makeRequest(BillingEndpoint.Purchase("u", null, "tok", "p", ProductTypes.SUBSCRIPTION, emptyMap(), restore = true), base, "pk").body!!,
         )
         assertEquals(true, restore.get("restore"))
+        val bought = JSONObject(
+            BillingApiClient.makeRequest(BillingEndpoint.Purchase("u", null, "tok", "p", ProductTypes.SUBSCRIPTION, emptyMap(), purchase = true), base, "pk").body!!,
+        )
+        assertEquals(true, bought.get("purchase"))
     }
 
     @Test

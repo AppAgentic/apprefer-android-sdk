@@ -42,12 +42,14 @@ internal sealed class BillingEndpoint {
          * listener never set it.
          */
         val restore: Boolean = false,
+        /** A purchase the user started: may move ownership only for a new transaction after expiry. */
+        val purchase: Boolean = false,
         val presentedOfferingContext: PresentedOfferingContext? = null,
         val bucketId: String? = null,
     ) : BillingEndpoint() {
         // The purchase token is a secret: keep it out of logs.
         override fun toString() =
-            "Purchase(appUserId=$appUserId, productId=$productId, productType=$productType, restore=$restore)"
+            "Purchase(appUserId=$appUserId, productId=$productId, productType=$productType, restore=$restore, purchase=$purchase)"
     }
 
     /** [link] false: merge the purchases without copying the anonymous customer's install link. */
@@ -279,6 +281,7 @@ internal class BillingApiClient(
                     endpoint.appreferId?.let { body.put("appreferId", it) }
                     if (endpoint.attributes.isNotEmpty()) body.put("attributes", JSONObject(endpoint.attributes))
                     if (endpoint.restore) body.put("restore", true)
+                    if (endpoint.purchase) body.put("purchase", true)
                     endpoint.presentedOfferingContext?.let { body.put("presentedOfferingContext", it.json()) }
                     endpoint.bucketId?.let { body.put("bucketId", it) }
                 }
