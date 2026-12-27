@@ -508,7 +508,7 @@ internal class BillingEngine(
                             // Renewals (incl. upgrades/crossgrades) settle the sheet but never match
                             // or consume an intent: it stays saved for the real purchase.
                             val sheetIntent = intent.takeUnless { purchase.isRenewal }
-                            PurchaseOutcome(AppReferBilling.PurchaseResult.Outcome.PURCHASED, typed, process(typed, productType, user, suppliedIntent = sheetIntent, automaticTicket = automaticTicket.takeUnless { purchase.isRenewal }))
+                            PurchaseOutcome(AppReferBilling.PurchaseResult.Outcome.PURCHASED, typed, process(typed, productType, user, suppliedIntent = sheetIntent, purchaseIntent = true, automaticTicket = automaticTicket.takeUnless { purchase.isRenewal }))
                         }
                         // Pending (slow payment method): it arrives later through
                         // onPurchasesUpdated or the next foreground sync, and the saved
@@ -574,8 +574,8 @@ internal class BillingEngine(
      * payment completed, app restarted, user switched): whoever its `obfuscatedAccountId`
      * was issued to, else whoever the saved intent says started it (an untagged purchase
      * matches the oldest intent for its product, tagged or not), else the current user.
-     * Renewals never match or use up an intent. Never a restore, so it can't move another
-     * user's purchase. Null (left open and sent later) while the account tokens, or the
+     * Renewals never match or use up an intent. Never a restore; the purchase intent only
+     * moves a new transaction after the previous period ended. Null (left open and sent later) while the account tokens, or the
      * intents an untagged purchase needs, can't be read, and while intents were lost
      * ([BillingStorage.intentsLostAtMillis]): an untagged purchase with no intent then
      * waits [LOST_INTENT_WAIT_MS] from the earlier of its purchase time and the loss, then
@@ -669,6 +669,7 @@ internal class BillingEngine(
         owner: String?,
         restore: Boolean = false,
         suppliedIntent: PurchaseIntent? = null,
+        purchaseIntent: Boolean = false,
         supportNote: String? = null,
         automaticTicket: AutomaticBillingScope.Ticket? = null,
     ): AppReferCustomerInfo {
@@ -692,7 +693,7 @@ internal class BillingEngine(
         val attributes = if (owner == activeUser()) storage.pendingAttributes else emptyMap()
         val deviceId = linkableDeviceId(owner)
         try {
-            val endpoint = BillingEndpoint.Purchase(owner, deviceId, purchase.purchaseToken, purchase.productId, productType, sendable(attributes, deviceId != null), restore, intent?.presentedOfferingContext, intent?.bucketId)
+            val endpoint = BillingEndpoint.Purchase(owner, deviceId, purchase.purchaseToken, purchase.productId, productType, sendable(attributes, deviceId != null), restore, purchase = purchaseIntent || intent != null, presentedOfferingContext = intent?.presentedOfferingContext, bucketId = intent?.bucketId)
             val response = try { api.send(endpoint) } catch (mismatch: AppReferBillingException.EnvironmentMismatch) {
                 val ticket = authorizedTicket
                 if (automatic == null || ticket == null || restore || !automatic.isCurrent(ticket)) throw mismatch
@@ -714,7 +715,7 @@ internal class BillingEngine(
             return info
         } catch (e: AppReferBillingException) {
             // Until a copy is on disk Play keeps the purchase open, and the intent is still needed.
-            if (uploadFailed(purchase, productType, owner, deviceId, restore, e, supportNote, intent)) dropIntent(intent)
+            if (uploadFailed(purchase, productType, owner, deviceId, restore, e, supportNote, intent, purchaseIntent)) dropIntent(intent)
             return afterUploadFailure(e)
         }
     }
@@ -754,6 +755,7 @@ internal class BillingEngine(
         e: AppReferBillingException,
         supportNote: String? = null,
         intent: PurchaseIntent? = null,
+        purchaseIntent: Boolean = false,
     ): Boolean {
         val name = purchase.orderId ?: purchase.productId
         if (!e.isRetryable) {
@@ -765,7 +767,7 @@ internal class BillingEngine(
             return secured
         }
         pauseIfAsked(e)
-        return queueForRetry(purchase, productType, owner, deviceId, restore, countAttempt = countsAttempt(e), reason = e.message, intent = intent)
+        return queueForRetry(purchase, productType, owner, deviceId, restore, countAttempt = countsAttempt(e), reason = e.message, intent = intent, purchaseIntent = purchaseIntent)
     }
 
     /**
@@ -836,10 +838,11 @@ internal class BillingEngine(
         countAttempt: Boolean,
         reason: String?,
         intent: PurchaseIntent? = null,
+        purchaseIntent: Boolean = false,
     ): Boolean {
         val name = purchase.orderId ?: purchase.productId
         queue.enqueue(
-            PendingPurchase(purchase.purchaseToken, purchase.productId, productType, owner, deviceId, now(), 0, restore, presentedOfferingContext = intent?.presentedOfferingContext, bucketId = intent?.bucketId),
+            PendingPurchase(purchase.purchaseToken, purchase.productId, productType, owner, deviceId, now(), 0, restore, purchase = purchaseIntent || intent != null, presentedOfferingContext = intent?.presentedOfferingContext, bucketId = intent?.bucketId),
             countAttempt = countAttempt,
         )
         if (queue.isDurable(purchase.purchaseToken)) {
@@ -1024,7 +1027,7 @@ internal class BillingEngine(
                 val ticket = if (!entry.restore && !entry.migrationOnly) automatic?.recoverProof(entry.appUserId, entry.purchaseToken) else null
                 if (ticket == null && options.environment != null && storage.purchaseEnvironment(entry.purchaseToken)?.let { it != options.environment.invoke() } == true) continue
                 try {
-                    val endpoint = BillingEndpoint.Purchase(entry.appUserId, linkableDeviceId(entry.appUserId), entry.purchaseToken, entry.productId, entry.productType, emptyMap(), entry.restore, entry.presentedOfferingContext, entry.bucketId)
+                    val endpoint = BillingEndpoint.Purchase(entry.appUserId, linkableDeviceId(entry.appUserId), entry.purchaseToken, entry.productId, entry.productType, emptyMap(), entry.restore, purchase = entry.purchase, presentedOfferingContext = entry.presentedOfferingContext, bucketId = entry.bucketId)
                     val response = try { api.send(endpoint) } catch (mismatch: AppReferBillingException.EnvironmentMismatch) {
                         if (automatic == null || ticket == null || !automatic.isCurrent(ticket)) throw mismatch
                         val retried = api.sendInEnvironment(endpoint, mismatch.environment, ticket.key)

@@ -261,6 +261,26 @@ class BillingReviewFixesTest {
     }
 
     @Test
+    fun queuedRestoreKeepsItsBuyerWhenPurchaseRedeliveryArrives() {
+        val queue = PendingPurchaseQueue(File(tempDir(), "q.json"))
+        queue.add(PendingPurchase("a", "p", ProductTypes.SUBSCRIPTION, "C", null, NOW, 0, restore = true))
+        queue.add(PendingPurchase("a", "p", ProductTypes.SUBSCRIPTION, "B", null, NOW, 0, purchase = true))
+        val entry = queue.entries.single()
+        assertEquals("C", entry.appUserId)
+        assertTrue(entry.restore)
+    }
+
+    @Test
+    fun queuedPurchaseIntentTakesOverEarlierBackgroundOwner() {
+        val queue = PendingPurchaseQueue(File(tempDir(), "q.json"))
+        queue.add(PendingPurchase("a", "p", ProductTypes.SUBSCRIPTION, "A", null, NOW, 0))
+        queue.add(PendingPurchase("a", "p", ProductTypes.SUBSCRIPTION, "B", null, NOW, 0, purchase = true))
+        val entry = queue.entries.single()
+        assertEquals("B", entry.appUserId)
+        assertTrue(entry.purchase)
+    }
+
+    @Test
     fun purchaseIsRecordedForTheUserWhoStartedIt() = runTest {
         val h = Harness(this, "user_1")
         runPurchase(h, "pro_monthly", ProductTypes.SUBSCRIPTION, beforeUpdate = { h.engine.logIn("user_2") },

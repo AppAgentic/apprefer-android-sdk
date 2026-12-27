@@ -71,6 +71,7 @@ class BillingFinalBlockersTest {
         assertEquals("old..2", result.purchase!!.purchaseToken)
         // Recorded for whoever opened the sheet, not via the intent, which stays saved.
         assertEquals("user_1", h.purchaseBodies().single().getString("appUserId"))
+        assertEquals(true, h.purchaseBodies().single().get("purchase"))
         assertEquals(listOf(intent), h.storage.purchaseIntents)
 
         // The real purchase arriving later still matches and uses the intent.

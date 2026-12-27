@@ -13,6 +13,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
+import java.io.File
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BillingEngineTest {
@@ -190,6 +191,31 @@ class BillingEngineTest {
         assertTrue(result.customerInfo.entitlements[premium]!!.isActive)
         assertEquals(listOf("tok-1"), h.queue.entries.map { it.purchaseToken })
         assertEquals(ProductTypes.SUBSCRIPTION, h.queue.entries[0].productType)
+    }
+
+    @Test
+    fun purchaseIntentIsSentAndQueuedRetryKeepsIt() = runTest {
+        val h = harness("user_1")
+        runPurchase(h, "pro_monthly", ProductTypes.SUBSCRIPTION, ok(storePurchase("t1", "pro_monthly", isSubscription = null))).await().getOrThrow()
+        val bought = h.purchaseBodies().single()
+        assertEquals(true, bought.get("purchase"))
+        assertFalse(bought.has("restore"))
+
+        h.server.purchasesUnreachable = true
+        runPurchase(h, "pro_monthly", ProductTypes.SUBSCRIPTION, ok(storePurchase("t2", "pro_monthly", isSubscription = null))).await().getOrThrow()
+        assertTrue(h.queue.entries.single().purchase)
+        val reloaded = PendingPurchaseQueue(File(h.storage.directory, "pending_purchases.json"))
+        assertTrue(reloaded.entries.single().purchase)
+    }
+
+    @Test
+    fun storeUpdateWithoutPurchaseIntentDoesNotSendIt() = runTest {
+        val h = harness("user_1")
+        h.play.purchases += storePurchase("t1", "pro_monthly", acknowledged = false)
+        h.engine.syncPurchases()
+        val body = h.purchaseBodies().single()
+        assertFalse(body.has("purchase"))
+        assertFalse(body.has("restore"))
     }
 
     @Test

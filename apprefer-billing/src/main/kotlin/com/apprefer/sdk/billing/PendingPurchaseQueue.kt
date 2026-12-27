@@ -17,6 +17,8 @@ internal data class PendingPurchase(
     val attempts: Int,
     /** Queued by Restore Purchases, so the retry is still sent as a restore. */
     val restore: Boolean = false,
+    /** The user started this purchase in the app, so a retry keeps its purchase intent. */
+    val purchase: Boolean = false,
     val migrationOnly: Boolean = false,
     val presentedOfferingContext: PresentedOfferingContext? = null,
     val bucketId: String? = null,
@@ -73,9 +75,11 @@ internal class PendingPurchaseQueue(private val file: File) {
         entries = if (index >= 0) {
             val old = entries[index]
             val merged = if (old.restore && !entry.restore) {
-                entry.copy(appUserId = old.appUserId, appreferId = old.appreferId, restore = true)
+                old
+            } else if (entry.purchase && !old.purchase) {
+                entry.copy(restore = old.restore)
             } else {
-                entry
+                entry.copy(purchase = entry.purchase || old.purchase)
             }
             entries.toMutableList().also { it[index] = merged }
         } else {
@@ -97,8 +101,12 @@ internal class PendingPurchaseQueue(private val file: File) {
             val old = entries[index]
             val updated = if (entry.restore) {
                 old.copy(appUserId = entry.appUserId, appreferId = entry.appreferId, restore = true, attempts = old.attempts + step)
-            } else {
+            } else if (old.restore) {
                 old.copy(attempts = old.attempts + step)
+            } else if (entry.purchase && !old.purchase) {
+                entry.copy(attempts = old.attempts + step, restore = old.restore)
+            } else {
+                old.copy(attempts = old.attempts + step, purchase = old.purchase || entry.purchase)
             }
             entries.toMutableList().also { it[index] = updated }
         } else {
@@ -195,6 +203,7 @@ internal class PendingPurchaseQueue(private val file: File) {
                     .put("bucketId", e.bucketId)
                     .apply {
                         if (e.restore) put("restore", true)
+                        if (e.purchase) put("purchase", true)
                         if (e.migrationOnly) put("migrationOnly", true)
                     },
             )
@@ -218,6 +227,7 @@ internal class PendingPurchaseQueue(private val file: File) {
             enqueuedAtMillis = (o.opt("enqueuedAtMs") as? Number)?.toLong() ?: 0L,
             attempts = (o.opt("attempts") as? Number)?.toInt() ?: 0,
             restore = o.optBoolean("restore", false),
+            purchase = o.optBoolean("purchase", false),
             migrationOnly = o.optBoolean("migrationOnly", false),
             presentedOfferingContext = o.optJSONObject("presentedOfferingContext")?.let(PresentedOfferingContext::parse),
             bucketId = o.opt("bucketId") as? String,
