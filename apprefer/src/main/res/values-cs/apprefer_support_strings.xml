@@ -341,4 +341,56 @@
     <string name="apprefer_support_testimonial_withdraw">Zastavit veřejné použití</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Vybraná fotka nebo video</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Upozornit mě na odpověď</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Když vám odpovíme</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Odpovědi se vždy zobrazí tady v chatu.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Poslat oznámení</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Oznámení vás upozorní na odpověď, ale nikdy nezobrazí její obsah.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Oznámení jsou vypnutá. Klepnutím otevřete nastavení.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Tato konverzace tu není dostupná.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Zkusit znovu</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Poslat mi e-mail, když přehlédnu odpověď</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Připomínky e-mailem jsou zapnuté</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Vypnout</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Zadejte kód, který jsme vám poslali e-mailem</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">E-mailem vám pošleme šestimístný kód, abychom ověřili, že adresa patří vám.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Vaše e-mailová adresa</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Poslat kód</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Zadejte šestimístný kód z našeho e-mailu. Platí 10 minut.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Šestimístný kód</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Potvrdit</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Použít jinou adresu</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Zkontrolujte e-mailovou adresu.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Na tuto adresu nemůžeme poslat e-mail.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Kód nefungoval. Zkontrolujte ho a zkuste to znovu.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Tento kód už neplatí. Požádejte o nový.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Odpovědi e-mailem</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Zrušit</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Odpovědi vám teď možná nebudou chodit e-mailem</string>
 </resources>

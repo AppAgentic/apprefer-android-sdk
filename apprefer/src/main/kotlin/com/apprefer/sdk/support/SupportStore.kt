@@ -65,8 +65,8 @@ internal class SecureSupportStore(private val context: Context, fileName: String
             val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, key())
             write(Base64.encodeToString(c.iv + c.doFinal(value.toByteArray(Charsets.UTF_8)), Base64.NO_WRAP))
         }
-    private fun write(value: String) {
-        val atomic = android.util.AtomicFile(file)
+    private fun write(value: String, to: java.io.File = file) {
+        val atomic = android.util.AtomicFile(to)
         val out = atomic.startWrite()
         try { out.write(value.toByteArray(Charsets.UTF_8)); atomic.finishWrite(out) }
         catch (e: Exception) { atomic.failWrite(out); throw e }
@@ -87,6 +87,14 @@ internal class SecureSupportStore(private val context: Context, fileName: String
     override var pushToken: String?
         get() = prefs.getString("pushToken", null)
         set(value) { prefs.edit().putString("pushToken", value).apply() }
+    override var pushSession: String?
+        get() = prefs.getString("pushSession", null)
+        set(value) { prefs.edit().putString("pushSession", value).apply() }
+    /** Counts by conversation id, no text. No-backup like the session, so a restored phone starts unknown. */
+    private val unreadFile = java.io.File(context.noBackupFilesDir, "apprefer-support-unread")
+    override var unread: String?
+        get() = if (unreadFile.exists()) unreadFile.readText() else null
+        set(value) { if (value == null) unreadFile.delete() else write(value, unreadFile) }
     override var profile: String?
         get() = prefs.getString("profile", null)
         set(value) { prefs.edit().putString("profile", value).apply() }

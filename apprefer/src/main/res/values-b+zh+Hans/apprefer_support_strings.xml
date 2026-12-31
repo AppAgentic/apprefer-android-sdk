@@ -339,4 +339,56 @@
     <string name="apprefer_support_testimonial_withdraw">停止公开使用</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">你选择的照片或视频</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">收到回复时通知我</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">当我们回复时</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">所有回复都会显示在这个聊天窗口里。</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">发送通知</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">通知只会提示你有新回复，不会显示回复内容。</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">通知已关闭。轻点以打开设置。</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">此处无法查看该对话。</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">重试</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">如果我错过了回复，请发邮件提醒我</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">邮件提醒已开启</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">关闭</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">输入我们通过邮件发送的验证码</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">我们会向你的邮箱发送 6 位数字验证码，以确认该邮箱属于你。</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">你的邮箱地址</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">发送验证码</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">请输入邮件中的 6 位数字验证码。验证码在 10 分钟内有效。</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6 位数字验证码</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">确认</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">使用其他邮箱地址</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">请检查邮箱地址。</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">我们无法向该地址发送邮件。</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">验证失败。请检查验证码后重试。</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">此验证码已失效。请重新获取。</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">通过邮件接收回复</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">取消</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">你目前可能无法通过邮件收到回复</string>
 </resources>

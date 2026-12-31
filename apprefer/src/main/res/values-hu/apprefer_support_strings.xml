@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">Nyilvános használat leállítása</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">A kiválasztott fotó vagy videó</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Kérek értesítést, ha válasz érkezik</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Amikor válaszolunk</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">A válaszok mindig megjelennek itt, a csevegésben.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Értesítés küldése</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Az értesítés csak azt jelzi, hogy válasz érkezett. A tartalmát sosem mutatja meg.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Az értesítések ki vannak kapcsolva. Koppints ide a Beállítások megnyitásához.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Ez a beszélgetés itt nem érhető el.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Újra</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Kérek e-mailt, ha nem veszek észre egy választ</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Az e-mailes emlékeztetők be vannak kapcsolva</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Kikapcsolás</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Írd be az e-mailben kapott kódot</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">E-mailben küldünk egy 6 számjegyű kódot, hogy ellenőrizzük, a cím a tiéd-e.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">E-mail-címed</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Kód küldése</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Írd be az e-mailben kapott 6 számjegyű kódot. A kód 10 percig érvényes.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6 számjegyű kód</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Megerősítés</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Másik cím használata</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Ellenőrizd az e-mail-címet.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Erre a címre nem tudunk e-mailt küldeni.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">A kód nem működött. Ellenőrizd, és próbáld újra.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Ez a kód már nem érvényes. Kérj újat.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Válaszok e-mailben</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Mégse</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Lehet, hogy most nem kapod meg e-mailben a válaszokat</string>
 </resources>

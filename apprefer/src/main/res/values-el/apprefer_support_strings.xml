@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">Διακοπή δημόσιας χρήσης</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Η φωτογραφία ή το βίντεο που επέλεξες</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Ειδοποιήστε με όταν απαντήσετε</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Όταν απαντήσουμε</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Οι απαντήσεις εμφανίζονται πάντα εδώ στη συνομιλία.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Αποστολή ειδοποίησης</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Η ειδοποίηση δείχνει μόνο ότι έχεις απάντηση, ποτέ το περιεχόμενό της.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Οι ειδοποιήσεις είναι απενεργοποιημένες. Πάτησε για να ανοίξεις τις Ρυθμίσεις.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Αυτή η συνομιλία δεν είναι διαθέσιμη εδώ.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Δοκίμασε ξανά</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Στείλτε μου email αν μου ξεφύγει κάποια απάντηση</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Οι υπενθυμίσεις μέσω email είναι ενεργές</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Απενεργοποίηση</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Βάλε τον κωδικό που σου στείλαμε με email</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Θα σου στείλουμε με email έναν 6ψήφιο κωδικό για να βεβαιωθούμε ότι η διεύθυνση είναι δική σου.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Η διεύθυνση email σου</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Αποστολή κωδικού</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Βάλε τον 6ψήφιο κωδικό που σου στείλαμε με email. Ισχύει για 10 λεπτά.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6ψήφιος κωδικός</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Επιβεβαίωση</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Χρήση άλλης διεύθυνσης</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Έλεγξε τη διεύθυνση email.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Δεν μπορούμε να στείλουμε email σε αυτή τη διεύθυνση.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Ο κωδικός δεν έγινε δεκτός. Έλεγξέ τον και δοκίμασε ξανά.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Ο κωδικός δεν ισχύει πια. Ζήτησε νέο κωδικό.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Απαντήσεις μέσω email</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Ακύρωση</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Ίσως να μη λαμβάνεις απαντήσεις μέσω email αυτή τη στιγμή</string>
 </resources>

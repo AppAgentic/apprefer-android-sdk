@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">Openbaar gebruik stoppen</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Je gekozen foto of video</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Laat het me weten als jullie antwoorden</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Als we antwoorden</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Antwoorden verschijnen altijd hier in de chat.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Stuur een melding</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">De melding laat alleen zien dat je een antwoord hebt, nooit wat erin staat.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Meldingen staan uit. Tik om de instellingen te openen.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Dit gesprek is hier niet beschikbaar.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Probeer opnieuw</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Mail me als ik een antwoord mis</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Herinneringen per e-mail staan aan</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Zet uit</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Voer de code uit onze e-mail in</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">We mailen je een code van 6 cijfers om te controleren of het adres van jou is.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Je e-mailadres</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Stuur code</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Voer de code van 6 cijfers uit onze e-mail in. De code is 10 minuten geldig.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Code van 6 cijfers</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Bevestig</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Gebruik een ander adres</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Controleer het e-mailadres.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">We kunnen geen e-mail naar dit adres sturen.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">De code werkte niet. Controleer de code en probeer het opnieuw.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Deze code is niet meer geldig. Vraag een nieuwe aan.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Antwoorden per e-mail</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Annuleer</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Misschien ontvang je op dit moment geen antwoorden per e-mail</string>
 </resources>

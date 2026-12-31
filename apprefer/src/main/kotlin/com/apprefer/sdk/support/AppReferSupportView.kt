@@ -29,6 +29,7 @@ import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Parcelable
 import android.text.Editable
 import android.text.InputType
 import android.text.TextUtils
@@ -169,6 +170,16 @@ class AppReferSupportView(
     internal var onStatusBarStyle: ((Boolean) -> Unit)? = null
         set(value) { field = value; lastStatusDark = null; updateChrome() }
 
+    /**
+     * The conversation on screen, null on the help home and the help centre. It moves as the
+     * customer moves, so compare a tapped notification with this, not with the id you opened.
+     */
+    val visibleConversationId: String? get() = id.takeIf { route == "thread" }
+    private var toldConversation: String? = null
+    /** Runs on the main thread with [visibleConversationId] when it is set and after every change. */
+    var onConversationChange: ((String?) -> Unit)? = null
+        set(value) { field = value; toldConversation = visibleConversationId; value?.invoke(toldConversation) }
+
     private val api = AppReferSupport.api(context.applicationContext)
     private val dark = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     private val c = SupportColors(dark)
@@ -213,7 +224,14 @@ class AppReferSupportView(
     private var articleContent: LinearLayout? = null
     private var headerTrailing: FrameLayout? = null
     /** How the reply will reach the customer: notification, email or only in the chat. */
-    private var notice = SupportReplyNotice.PUSH
+    private var notice = SupportReplyNotice.IN_APP
+    private var noticeJob: Job? = null
+    /** Emailed replies as the server last described them; null until it has (nothing is offered then). */
+    private var replyEmail: AppReferSupportReplyEmail? = null
+    /** The last read of [replyEmail] worked. Without it the choice can still be changed, but nothing is promised. */
+    private var replyEmailFresh = false
+    private var replyEmailBusy = false
+    private var replyEmailDialog: Dialog? = null
     private var subject = SupportStrings.text("support.conversation.defaultSubject")
     private val timeline = SupportTimeline { date(it) }
     // Offer cards: each card's latest state, store prices by offering then package, the card opening.
@@ -259,6 +277,9 @@ class AppReferSupportView(
     private var starting = false
     private val pending = mutableListOf<SupportPending>()
     private var homeStash: HomeStash? = null
+    private val threadDrafts = SupportThreadDrafts()
+    /** Asked for while a first message was being sent; opened once that is done. */
+    private var openNext: String? = null
     private class HomeStash(val draft: String, val images: List<ByteArray>, val topic: AppReferSupportTopic?, val error: String?)
     private var draftFile: java.io.File? = null
     private var accountReset = false
@@ -268,11 +289,12 @@ class AppReferSupportView(
         timeline.reset(); conversations = emptyList(); pending.clear()
         offerCards.clear(); offerPrices = emptyMap(); openingCard = null; shownCards.clear(); reviewCards.clear(); testimonialStates.clear()
         invitations = emptyList(); invitationsAt = 0L
-        images.clear(); draft = ""; homeStash = null; id = null; topic = null; composeContext = emptyMap()
+        images.clear(); draft = ""; homeStash = null; threadDrafts.clear(); openNext = null; id = null; topic = null; composeContext = emptyMap()
         draftFile?.delete(); draftFile = null
         starting = false; sendError = null; loadError = null; route = "home"
         articleSlug = null; articleDetail = null; articleBlocks = emptyList(); helpQuery = ""; helpResults = null; helpSearching = false
-        notice = SupportReplyNotice.PUSH
+        notice = SupportReplyNotice.IN_APP; replyEmail = null; replyEmailFresh = false; replyEmailBusy = false
+        replyEmailDialog?.dismiss(); replyEmailDialog = null
         homeClientMessageId = UUID.randomUUID().toString()
         shownPersona = null; headerKey = null; shownQuickReplies = null; renderedCount = -1
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -426,6 +448,7 @@ class AppReferSupportView(
         }
         applyInsets(insetL, insetT, insetR, insetB)
         updateChrome()
+        if (toldConversation != visibleConversationId) { toldConversation = visibleConversationId; onConversationChange?.invoke(toldConversation) }
     }
 
     private fun buildHome() {
@@ -652,16 +675,158 @@ class AppReferSupportView(
             }
         }
         renderMessages(); renderAccessories(); updateSend()
-        loadNotice()
+        if (visible) loadNotice()
     }
 
-    /** How the team's reply will reach the customer (status from AppRefer, cached by the server's rules). */
+    /**
+     * How the team's reply will reach the customer (status from AppRefer, cached by the server's
+     * rules) and whether it can be emailed. Read again when the chat comes back, because
+     * notifications may have been switched on or off meanwhile. Until then nothing is promised.
+     */
     private fun loadNotice() {
-        scope.launch {
+        noticeJob?.cancel()
+        val epoch = api.actionGeneration
+        noticeJob = scope.launch {
             val status = try { api.help.status() } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
-            val next = SupportReplyNotice.choose(status, api.hasPushToken, AppReferSupport.customerEmail != null)
-            if (next != notice) { notice = next; if (route == "thread") renderMessages() }
+            val email = readReplyEmail()
+            val canAlert = withContext(Dispatchers.IO) { runCatching { AppReferSupport.canAlert(context) }.getOrDefault(false) }
+            if (!api.isCurrent(epoch)) return@launch
+            val before = Triple(notice, replyEmail, replyEmailFresh)
+            // A change the customer is making right now decides, not an answer read before it.
+            if (!replyEmailBusy) { replyEmailFresh = email != null; if (email != null) replyEmail = email }
+            // Only what was read just now: an earlier answer proves nothing once a read fails.
+            notice = SupportReplyNotice.choose(status, canAlert, email)
+            if (before != Triple(notice, replyEmail, replyEmailFresh) && route == "thread") { renderMessages(); scroll.stickToBottom() }
         }
+    }
+
+    // MARK: - Emailed replies
+
+    /** null when it couldn't be read (also from a server without this route). */
+    private suspend fun readReplyEmail(): AppReferSupportReplyEmail? =
+        try { api.replyEmail() } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+
+    /** The quiet line under the messages: offer, finish or turn off emailed replies. */
+    private fun replyEmailRow(step: SupportEmailStep): View {
+        val line = row().apply { gravity = Gravity.CENTER_VERTICAL or Gravity.END }
+        val label = when (step) { SupportEmailStep.ON -> "support.email.turnOff"; SupportEmailStep.CODE -> "support.email.enterCode"; else -> "support.email.offer" }
+        val state = when {
+            step != SupportEmailStep.ON -> ""
+            replyEmailFresh && replyEmail?.sends == true -> s("support.email.on")
+            else -> s("support.email.unsure")
+        }
+        line.addView(text(state, 12.5f, c.muted, 500).apply { gravity = Gravity.END }, lp(0, weight = 1f))
+        line.addView(text(s(label), 12.5f, p.accent, 600).apply {
+            gravity = Gravity.CENTER; minHeight = dp(44); minWidth = dp(44); setPaddingRelative(dp(8), 0, dp(4), 0)
+            isEnabled = !replyEmailBusy; alpha = if (replyEmailBusy) .5f else 1f
+            pressable {
+                if (step == SupportEmailStep.ON) changeReplyEmail("disable") { error -> error?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() } }
+                else showReplyEmail()
+            }
+        }, lp(-2))
+        return line
+    }
+
+    /**
+     * One change, sent once. When it fails the server is asked where things stand instead of
+     * sending again: the answer may only have been lost. [done] gets null when it took effect.
+     */
+    private fun changeReplyEmail(action: String, value: Pair<String, String>? = null, done: (String?) -> Unit) {
+        if (replyEmailBusy) return
+        val epoch = api.actionGeneration
+        replyEmailBusy = true
+        if (route == "thread") renderMessages()
+        scope.launch {
+            var error: String? = null
+            try {
+                val result = api.changeReplyEmail(mapOf("action" to action) + listOfNotNull(value), epoch)
+                // Turning it off works while sending is switched off, so its answer never says whether it's still on offer.
+                replyEmail = (if (action == "disable") readReplyEmail() else null) ?: result
+                replyEmailFresh = true
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) {
+                if (!api.isCurrent(epoch)) return@launch
+                val now = readReplyEmail()
+                if (now != null) replyEmail = now
+                replyEmailFresh = now != null
+                error = SupportEmailText.failure(action, e, now)
+            }
+            if (!api.isCurrent(epoch)) return@launch
+            replyEmailBusy = false
+            done(error)
+            if (route == "thread") { renderMessages(); loadNotice() }
+        }
+    }
+
+    /** Address, then the code sent to it. The address is always typed by the customer, never filled in. */
+    private fun showReplyEmail() {
+        if (replyEmailDialog != null) return
+        val dialog = Dialog(context)
+        replyEmailDialog = dialog
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setOnDismissListener { if (replyEmailDialog === dialog) replyEmailDialog = null }
+        val box = column().apply {
+            setPadding(dp(22), dp(22), dp(22), dp(12)); background = rounded(c.card, 26)
+            layoutDirection = this@AppReferSupportView.layoutDirection
+        }
+        fun draw(message: String? = null) {
+            val step = SupportEmailStep.of(replyEmail)
+            if (step == SupportEmailStep.HIDDEN || step == SupportEmailStep.ON) { dialog.dismiss(); return }
+            val code = step == SupportEmailStep.CODE
+            box.removeAllViews()
+            box.addView(text(s("support.email.title"), 19f, c.ink, 700).apply { if (Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true })
+            box.addView(text(s(if (code) "support.email.code.body" else "support.email.address.body"), 15f, c.muted), lp(top = dp(8)))
+            val input = EditText(context).apply {
+                hint = s(if (code) "support.email.code.hint" else "support.email.address.hint")
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f); setTextColor(c.ink); setHintTextColor(supportAlpha(c.muted, .75f))
+                background = rounded(supportAlpha(c.ink, .06f), 14); setPadding(dp(14), dp(13), dp(14), dp(13)); minHeight = dp(50)
+                setSingleLine(true)
+                inputType = if (code) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+                imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                if (Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            }
+            box.addView(input, lp(top = dp(16)))
+            val problem = text(message.orEmpty(), 13.5f, c.error, 500).apply {
+                visibility = if (message == null) View.GONE else View.VISIBLE; accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            }
+            box.addView(problem, lp(top = dp(8)))
+            val send = text(s(if (code) "support.email.code.confirm" else "support.email.address.send"), 16f, p.onAccent, 700).apply {
+                gravity = Gravity.CENTER; minHeight = dp(50); background = rounded(p.accent, 99)
+            }
+            fun busy(on: Boolean) { send.isEnabled = !on; send.alpha = if (on) .5f else 1f; input.isEnabled = !on }
+            fun show(error: String) { problem.text = error; problem.visibility = View.VISIBLE }
+            fun change(action: String, value: Pair<String, String>? = null) {
+                if (replyEmailBusy) return
+                problem.visibility = View.GONE; busy(true)
+                changeReplyEmail(action, value) { error ->
+                    // The next step, or the same one with what was typed still there.
+                    if (SupportEmailStep.of(replyEmail) != step) draw(error) else { busy(false); error?.let { show(it) } }
+                }
+            }
+            fun submit() {
+                val typed = input.text.toString()
+                val value = if (code) SupportEmailInput.code(typed) else SupportEmailInput.address(typed)
+                if (value == null) show(s(if (code) "support.email.error.code" else "support.email.error.address"))
+                else if (code) change("confirm", "code" to value) else change("request", "email" to value)
+            }
+            send.pressable { submit() }
+            input.setOnEditorActionListener { _, _, _ -> submit(); true }
+            box.addView(send, lp(top = dp(16)))
+            fun link(key: String, action: () -> Unit) = box.addView(text(s(key), 15f, c.ink, 500).apply {
+                gravity = Gravity.CENTER; minHeight = dp(48); pressable { action() }
+            }, lp(top = dp(4)))
+            if (code) link("support.email.code.otherAddress") { change("disable") }
+            link("support.email.cancel") { dialog.dismiss() }
+            input.requestFocus()
+        }
+        draw()
+        dialog.setContentView(ScrollView(context).apply { addView(box) })
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setLayout(minOf(resources.displayMetrics.widthPixels - dp(32), dp(420)), WindowManager.LayoutParams.WRAP_CONTENT)
+            @Suppress("DEPRECATION") setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        }
+        dialog.show()
     }
 
     private fun buildHeader(): View {
@@ -760,6 +925,11 @@ class AppReferSupportView(
             body.addView(text(notice.text(clock(last.createdAt)), 11.5f, c.muted, 500).apply {
                 gravity = Gravity.END; setPaddingRelative(0, 0, dp(4), 0)
             }, lp(top = dp(5)))
+        }
+        // Offered while they wait for an answer; finishing or turning it off is always there.
+        val emailStep = SupportEmailStep.of(replyEmail)
+        if (threadLoaded && waiting.isEmpty() && emailStep != SupportEmailStep.HIDDEN && (emailStep != SupportEmailStep.OFFER || last?.from == "customer")) {
+            body.addView(replyEmailRow(emailStep), lp())
         }
         updateHeader()
         val count = messages.size + waiting.size
@@ -1789,11 +1959,29 @@ class AppReferSupportView(
         (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(windowToken, 0)
     }
 
-    private fun openThread(conversation: AppReferSupportConversation) {
+    private fun openThread(conversation: AppReferSupportConversation) { openThread(conversation.id, conversation.subject) }
+
+    private fun openThread(conversationId: String, name: String) {
         if (starting) return
-        id = conversation.id; subject = conversation.subject; timeline.reset(); threadLoaded = false; loadError = null
+        if (route == "thread") keepThreadDraft()
+        id = conversationId; subject = name; timeline.reset(); threadLoaded = false; loadError = null
         navigate("thread")
     }
+
+    /**
+     * Shows a conversation in this chat, e.g. from a tapped notification once
+     * [AppReferSupport.ownsConversation] confirmed it. The one already on screen only reads its new
+     * replies. Unsent text and photos stay with the conversation (or the help home) they were
+     * written in. While a first message is being sent it opens right after. Main thread only.
+     */
+    fun openConversation(conversationId: String) {
+        if (conversationId.isBlank()) return
+        if (starting) { openNext = conversationId; return }
+        if (visibleConversationId == conversationId) { if (visible) startPolling(); return }
+        openThread(conversationId, conversations.firstOrNull { it.id == conversationId }?.subject ?: s("support.conversation.defaultSubject"))
+    }
+
+    private fun keepThreadDraft() { threadDrafts.keep(id, draft, images); draft = ""; images.clear() }
 
     /** Starts a conversation from the home field; the message stays in place if it fails. */
     private fun startConversation() {
@@ -1825,7 +2013,12 @@ class AppReferSupportView(
             catch (e: Exception) {
                 starting = false; sendError = SupportStrings.errorText(e, "support.error.notSent")
                 if (route == "home") { updateSend(); renderAccessories() }
-            } finally { if (isAttachedToWindow) saveDraft() }
+            } finally {
+                if (isAttachedToWindow) {
+                    saveDraft()
+                    openNext?.let { next -> openNext = null; openConversation(next) }
+                }
+            }
         }
     }
 
@@ -1863,12 +2056,17 @@ class AppReferSupportView(
     }
 
     private fun navigate(next: String) {
-        if (route == "home" && next == "thread") {
-            homeStash = HomeStash(draft, images.toList(), topic, sendError)
-            draft = ""; images.clear(); topic = null; sendError = null
+        if (next == "thread") {
+            // From a help screen too: the home's draft waits behind it.
+            if (route != "thread") {
+                homeStash = HomeStash(draft, images.toList(), topic, sendError)
+                draft = ""; images.clear(); topic = null; sendError = null
+            }
+            threadDrafts.take(id)?.let { draft = it.text; images.addAll(it.images) }
             hideKeyboard()
         } else if (route == "thread" && next == "home") {
             hideKeyboard()
+            keepThreadDraft()
             val stash = homeStash; homeStash = null
             draft = stash?.draft ?: ""; images.clear(); stash?.let { images.addAll(it.images) }; topic = stash?.topic; sendError = stash?.error
         } else if (route != next) {
@@ -1905,6 +2103,7 @@ class AppReferSupportView(
     fun resume() {
         // Coming back re-reads the home's invitations on the next poll.
         visible = true; invitationsAt = 0L; startPolling()
+        if (route == "thread") loadNotice()
         // Offer cards follow purchases, restores and sign-ins as Billing reports them, and coming back.
         SupportOffers.billingListeners.add(billingListener)
         scope.launch { refreshOffers(); runCatching { api.flushOfferReceipts(offerQueue) } }
@@ -2034,6 +2233,8 @@ class AppReferSupportView(
             out.writeUTF(articleSlug ?: ""); out.writeUTF(articleTitle.take(500)); out.writeUTF(articleBack); out.writeUTF(helpQuery.take(200))
             // 0.14.0: compose()'s app data until the conversation it belongs to is started.
             out.writeInt(composeContext.size); composeContext.forEach { (k, v) -> out.writeUTF(k); out.writeUTF(v) }
+            // Unsent text and photos in the other conversations.
+            threadDrafts.write(out)
             out.flush(); atomic.finishWrite(stream)
         } catch (e: Exception) { atomic.failWrite(stream); throw e }
         file.name
@@ -2093,6 +2294,7 @@ class AppReferSupportView(
                     val count = input.readInt(); require(count in 0..SupportAppContext.MAX_KEYS)
                     composeContext = SupportAppContext.clean(List(count) { input.readUTF() to input.readUTF() }.toMap())
                 }
+                if (input.available() > 0) threadDrafts.read(input)
             }
             draftFile = file; render()
         }
@@ -2103,6 +2305,20 @@ class AppReferSupportView(
         AppReferSupport.topics.firstOrNull { it.action == null && it.id == value } ?: AppReferSupport.topics.firstOrNull { it.action == null && it.title == value }
     }
 
+    // An embedded view with an id keeps its screen and drafts like any other view. The Activity saves them itself.
+    override fun onSaveInstanceState(): Parcelable {
+        val state = Bundle()
+        state.putParcelable("view", super.onSaveInstanceState())
+        state.putString("draft", saveDraft())
+        return state
+    }
+    @Suppress("DEPRECATION")
+    override fun onRestoreInstanceState(state: Parcelable?) {
+        if (state !is Bundle) { super.onRestoreInstanceState(state); return }
+        super.onRestoreInstanceState(state.getParcelable<Parcelable>("view"))
+        state.getString("draft")?.let { restoreDraft(it) }
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         accountLifecycle.attach()
@@ -2110,7 +2326,7 @@ class AppReferSupportView(
         resume()
         if (focusOnOpen && route == "home") { focusOnOpen = false; focusField() }
     }
-    override fun onDetachedFromWindow() { accountLifecycle.detach(); pause(); pending.forEach { it.failed = true }; saveDraft(); scope.cancel(); super.onDetachedFromWindow() }
+    override fun onDetachedFromWindow() { accountLifecycle.detach(); pause(); replyEmailDialog?.dismiss(); replyEmailBusy = false; pending.forEach { it.failed = true }; saveDraft(); scope.cancel(); super.onDetachedFromWindow() }
 
     // MARK: - Dates
 

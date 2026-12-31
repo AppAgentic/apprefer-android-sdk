@@ -449,11 +449,21 @@ AppRefer.support.topics = listOf(
 
 // From a coroutine, after obtaining an FCM token, once AppRefer has verified your service account:
 if (runCatching { AppRefer.support.status() }.getOrNull()?.pushReady == true) AppRefer.support.registerPushToken(token)
-val unread = AppRefer.support.unreadCount()
+AppRefer.support.isPushTokenRegistered(token) // false once the Support session was replaced: register it again
 AppRefer.support.removePushToken(token)       // when unregistering this device
 
+// Badge: show the last confirmed total at once, then refresh. null means unknown.
+AppRefer.support.onUnreadChange = { badge(AppRefer.support.lastUnreadCount) }
+runCatching { AppRefer.support.refreshUnreadCount() } // throws offline; the last total is kept
+
 // From your notification click handler (not on receipt of a background message):
-if (AppRefer.support.handleNotification(data)) return
+val id = AppRefer.support.conversationId(data)
+if (id != null && AppRefer.support.ownsConversation(id)) AppRefer.support.open(id)
+// With the chat embedded and already on screen, move it instead of building another one:
+if (id != null && AppRefer.support.ownsConversation(id)) chat.openConversation(id) // unsent text stays with its conversation
+
+// Showing the notification yourself (a data message)? The reply may have been read meanwhile:
+if (id != null && AppRefer.support.unreadCount(id) > 0) notify(id)
 ```
 
 The host owns Firebase Messaging integration and notification permission prompts. Support creates
@@ -717,7 +727,7 @@ status.emailReplies         // customers can answer reply emails
 status.helpCentreArticles   // published articles
 ```
 
-`status()` follows the server's caching (5 minutes once every configured channel is verified, else 30 seconds), so calling it on every launch is cheap. Register push tokens only when `pushReady` is true. The line under a customer's last message follows the same status: "we'll notify you" when push is ready and the app registered, "we'll email you" when replies are emailed and the customer gave an email in `identify`, otherwise "the team's reply will appear here".
+`status()` follows the server's caching (5 minutes once every configured channel is verified, else 30 seconds), so calling it on every launch is cheap. Register push tokens only when `pushReady` is true. The line under a customer's last message follows the same status: "we'll notify you" when push is ready and the app registered for this session, "we'll email you" when replies are emailed and the customer confirmed an address in the chat, otherwise "the team's reply will appear here".
 
 ## Tracking consent (0.6.0)
 

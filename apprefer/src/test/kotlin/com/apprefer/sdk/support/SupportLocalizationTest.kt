@@ -23,7 +23,16 @@ class SupportLocalizationTest {
     /** The shared table (Localization/support-strings.json). */
     private val shared: JSONObject by lazy {
         val file = listOf(File("../Localization/support-strings.json"), File("Localization/support-strings.json")).first { it.isFile }
-        JSONObject(file.readText())
+        val table = JSONObject(file.readText())
+        val replies = JSONObject(File(file.parentFile, "reply-strings.json").readText())
+        for (lang in replies.keys()) {
+            val values = replies.getJSONObject(lang)
+            for (key in values.keys()) {
+                if (lang == "en") table.getJSONObject("keys").put(key, JSONObject().put("en", values.getString(key)))
+                else table.getJSONObject("translations").getJSONObject(lang).put(key, values.getString(key))
+            }
+        }
+        table
     }
 
     private val english get() = table("en")
@@ -39,7 +48,7 @@ class SupportLocalizationTest {
         val keys = shared.getJSONObject("keys").keys().asSequence().toList()
         // 78 chat keys + 22 help centre / status keys (0.10.0) + 7 lifecycle notification keys (0.11.0)
         // + 15 offer card keys (0.12.0) + 32 photo/video testimonial keys (0.13.0).
-        assertEquals(168, keys.size)
+        assertEquals(168 + 26, keys.size)
         assertEquals("every key has a resource", keys.toSet(), SupportStringIds.text.keys + SupportStringIds.plurals.keys)
         assertEquals(keys.toSet(), english.strings.keys + english.plurals.keys)
         for (key in listOf("support.home.subtitle", "support.ai.tag", "support.error.offline", "support.notification.channel")) {

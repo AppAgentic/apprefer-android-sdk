@@ -339,4 +339,56 @@
     <string name="apprefer_support_testimonial_withdraw">Dừng sử dụng công khai</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Ảnh hoặc video bạn đã chọn</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Báo cho tôi khi có phản hồi</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Khi chúng tôi phản hồi</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Phản hồi luôn hiển thị tại đây trong cuộc trò chuyện.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Gửi thông báo</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Thông báo chỉ cho biết bạn có phản hồi và không hiển thị nội dung.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Thông báo đang tắt. Nhấn để mở phần Cài đặt.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Cuộc trò chuyện này không khả dụng ở đây.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Thử lại</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Gửi email cho tôi nếu tôi bỏ lỡ phản hồi</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Đã bật lời nhắc qua email</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Tắt</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Nhập mã chúng tôi đã gửi qua email</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Chúng tôi sẽ gửi mã gồm 6 chữ số qua email để xác minh địa chỉ này là của bạn.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Địa chỉ email của bạn</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Gửi mã</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Nhập mã gồm 6 chữ số chúng tôi đã gửi qua email. Mã có hiệu lực trong 10 phút.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Mã gồm 6 chữ số</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Xác nhận</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Dùng địa chỉ khác</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Kiểm tra địa chỉ email.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Chúng tôi không thể gửi email đến địa chỉ này.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Mã không được chấp nhận. Hãy kiểm tra mã rồi thử lại.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Mã này không còn hiệu lực. Hãy yêu cầu mã mới.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Phản hồi qua email</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Hủy</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Hiện tại bạn có thể không nhận được phản hồi qua email</string>
 </resources>

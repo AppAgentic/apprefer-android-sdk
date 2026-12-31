@@ -135,7 +135,8 @@ internal fun supportParseDate(iso: String?): Long? {
 // MARK: - Requests
 
 /**
- * The help centre and status requests: SDK key only, no support session. Lists and articles are
+ * The help centre and status requests. Articles use the SDK key only; the status also names the
+ * current support session when there is one, because readiness can depend on it. Lists and articles are
  * kept in memory for five minutes; when a request fails, the last copy for the same key, language
  * and query is used whatever its age, and only without one is the error thrown. The status is
  * kept as long as the server's Cache-Control `max-age` allows (5 minutes once every configured
@@ -146,6 +147,8 @@ internal class SupportHelpClient(
     private val transport: SupportTransport = SupportNetwork,
     private val base: String = "https://apprefer.com",
     private val now: () -> Long = { System.currentTimeMillis() },
+    /** The current support session, if there is one. Never starts one. */
+    private val session: () -> String? = { null },
 ) {
     private class Cached<T>(val value: T, val expiresAt: Long)
     private val lists = HashMap<String, Cached<List<AppReferHelpArticle>>>()
@@ -155,10 +158,11 @@ internal class SupportHelpClient(
 
     private fun cacheKey(vararg parts: String) = (listOf(key().orEmpty()) + parts).joinToString("|")
 
-    private fun get(path: String, query: List<Pair<String, String>> = emptyList(), language: String? = null): SupportResponse {
+    private fun get(path: String, query: List<Pair<String, String>> = emptyList(), language: String? = null, session: String? = null): SupportResponse {
         val apiKey = key() ?: throw AppReferSupportException(0, "AppRefer isn't configured", AppReferSupportException.Reason.UNAVAILABLE)
         val url = base + path + if (query.isEmpty()) "" else "?" + query.joinToString("&") { (n, v) -> "$n=${escape(v)}" }
         val headers = mutableMapOf("X-AppRefer-Key" to apiKey)
+        session?.let { headers["X-AppRefer-Support-Session"] = it }
         language?.let { headers["Accept-Language"] = it }
         val response = transport.request("GET", url, headers, null)
         if (response.status !in 200..299) {
@@ -213,14 +217,18 @@ internal class SupportHelpClient(
         } catch (e: Exception) { synchronized(lock) { articles[k]?.value } ?: throw e }
     }
 
-    /** Support readiness for this app, kept as long as the server's Cache-Control allows. */
+    /**
+     * Support readiness for this app and the current session, kept as long as the server's
+     * Cache-Control allows. One session's answer is never used for another.
+     */
     suspend fun status(): AppReferSupportStatus = withContext(Dispatchers.IO) {
-        val k = key().orEmpty()
+        val token = session()
+        val k = key().orEmpty() + "|" + token.orEmpty()
         synchronized(lock) { statuses[k]?.takeIf { it.expiresAt > now() }?.let { return@withContext it.value } }
-        val response = get("/api/support/v1/status")
+        val response = get("/api/support/v1/status", session = token)
         val status = AppReferSupportStatus.from(JsonCodec.decodeObject(response.body))
         val age: Long = maxAgeSeconds(response.header("cache-control")) ?: 30L
-        synchronized(lock) { statuses[k] = Cached(status, now() + age * 1000L) }
+        synchronized(lock) { statuses.clear(); statuses[k] = Cached(status, now() + age * 1000L) }
         status
     }
 
@@ -287,10 +295,10 @@ internal object SupportHelpLogic {
 
 /** What the line under the customer's last message promises about the reply. */
 internal enum class SupportReplyNotice {
-    /** "we'll notify you" (also when the status is unknown, as before 0.10.0). */
+    /** "we'll notify you": only when an alert can really reach this device. */
     PUSH,
     EMAIL,
-    /** Neither push nor email can reach them: the reply shows in the chat. */
+    /** The reply shows in the chat. Also whenever the delivery status is unknown. */
     IN_APP;
 
     fun text(time: String?): String = when (this) {
@@ -300,10 +308,16 @@ internal enum class SupportReplyNotice {
     }
 
     companion object {
-        fun choose(status: AppReferSupportStatus?, hasPushToken: Boolean, hasEmail: Boolean): SupportReplyNotice {
-            status ?: return PUSH
-            if (status.pushReady && hasPushToken) return PUSH
-            if (status.email.configured && hasEmail) return EMAIL
+        /**
+         * [canAlert]: this device is registered and the customer still allows notifications.
+         * [replyEmail]: the customer's own choice as just read, null when it couldn't be. Only an
+         * address they confirmed, that can be used now, is worth a promise; one the app gave with
+         * identify() isn't.
+         */
+        fun choose(status: AppReferSupportStatus?, canAlert: Boolean, replyEmail: AppReferSupportReplyEmail?): SupportReplyNotice {
+            status ?: return IN_APP
+            if (status.pushReady && canAlert) return PUSH
+            if (status.email.configured && replyEmail?.sends == true) return EMAIL
             return IN_APP
         }
     }

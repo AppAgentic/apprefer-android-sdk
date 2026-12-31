@@ -162,7 +162,7 @@ internal object SupportStrings {
 
     /** The text for [key] with `{placeholders}` filled in. */
     fun text(key: String, arguments: Map<String, String>): String {
-        val template = overrides[key] ?: bundled(key, language) ?: bundled(key, "en") ?: key
+        val template = overrides[key] ?: bundled(key, language) ?: bundled(key, "en") ?: SupportEmailText.english[key] ?: key
         return fill(template, arguments)
     }
 

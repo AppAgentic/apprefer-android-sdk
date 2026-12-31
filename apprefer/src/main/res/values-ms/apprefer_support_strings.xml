@@ -339,4 +339,56 @@
     <string name="apprefer_support_testimonial_withdraw">Hentikan penggunaan awam</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Foto atau video yang anda pilih</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Maklumkan saya apabila ada balasan</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Apabila kami membalas</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Balasan sentiasa dipaparkan di sini dalam sembang.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Hantar pemberitahuan</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Pemberitahuan hanya memaklumkan bahawa anda menerima balasan tanpa memaparkan kandungannya.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Pemberitahuan dimatikan. Ketik untuk membuka Tetapan.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Perbualan ini tidak tersedia di sini.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Cuba lagi</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Hantar e-mel kepada saya jika saya terlepas balasan</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Peringatan melalui e-mel diaktifkan</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Matikan</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Masukkan kod yang kami hantar melalui e-mel</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Kami akan menghantar kod 6 digit melalui e-mel untuk mengesahkan alamat itu milik anda.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Alamat e-mel anda</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Hantar kod</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Masukkan kod 6 digit yang kami hantar melalui e-mel. Kod ini sah selama 10 minit.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Kod 6 digit</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Sahkan</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Gunakan alamat lain</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Semak alamat e-mel.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Kami tidak dapat menghantar e-mel ke alamat itu.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Kod itu tidak diterima. Semak kod dan cuba lagi.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Kod ini tidak lagi sah. Minta kod baharu.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Balasan melalui e-mel</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Batal</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Anda mungkin tidak menerima balasan melalui e-mel buat masa ini</string>
 </resources>

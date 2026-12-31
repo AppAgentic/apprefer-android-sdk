@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">Stoppa offentlig användning</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Din valda bild eller video</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Meddela mig när ni svarar</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">När vi svarar</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Svar visas alltid här i chatten.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Skicka en notis</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Notisen visar bara att du har fått svar, aldrig vad det står.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Notiser är avstängda. Tryck för att öppna Inställningar.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Den här konversationen är inte tillgänglig här.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Försök igen</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Mejla mig om jag missar ett svar</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Påminnelser via mejl är aktiverade</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Stäng av</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Ange koden vi mejlade dig</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Vi mejlar dig en sexsiffrig kod för att kontrollera att adressen är din.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Din e-postadress</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Skicka kod</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Ange den sexsiffriga koden vi mejlade dig. Den gäller i 10 minuter.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Sexsiffrig kod</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Bekräfta</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Använd en annan adress</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Kontrollera e-postadressen.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Vi kan inte skicka mejl till den adressen.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Koden fungerade inte. Kontrollera den och försök igen.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Koden gäller inte längre. Be om en ny.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Svar via mejl</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Avbryt</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Det kan hända att du inte får svar via mejl just nu</string>
 </resources>

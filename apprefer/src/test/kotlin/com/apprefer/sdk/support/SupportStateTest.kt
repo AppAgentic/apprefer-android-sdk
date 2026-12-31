@@ -22,6 +22,27 @@ class SupportStateTest {
             }
         }
     }
+    @Test fun unsentTextAndPhotosStayWithTheirConversation() {
+        val drafts = SupportThreadDrafts()
+        drafts.keep("a", "for a", listOf(byteArrayOf(1, 2)))
+        drafts.keep("b", "for b", emptyList())
+        drafts.keep("empty", " ", emptyList()); drafts.keep(null, "nowhere", emptyList())
+        val bytes = ByteArrayOutputStream().also { out -> DataOutputStream(out).use { drafts.write(it) } }.toByteArray()
+        val restored = SupportThreadDrafts().also { it.read(DataInputStream(bytes.inputStream())) }
+        for (kept in listOf(drafts, restored)) {
+            assertNull(kept.take("empty")); assertNull(kept.take(null)); assertNull(kept.take("c"))
+            val a = kept.take("a")!!
+            assertEquals("for a", a.text); assertArrayEquals(byteArrayOf(1, 2), a.images.single())
+            assertNull("handed back once", kept.take("a"))
+            assertEquals("for b", kept.take("b")?.text)
+        }
+        // Sent or deleted since: the older draft doesn't come back.
+        drafts.keep("a", "first", emptyList()); drafts.keep("a", "", emptyList())
+        assertNull(drafts.take("a"))
+        repeat(SupportThreadDrafts.MAX + 1) { drafts.keep("c$it", "text", emptyList()) }
+        assertNull("the oldest goes first", drafts.take("c0")); assertNotNull(drafts.take("c1"))
+        drafts.clear(); assertNull(drafts.take("c2"))
+    }
     @Test fun sendCannotSkipEarlierTeamReplyAndMergeDeduplicates() {
         fun message(id: String, at: String) = AppReferSupportMessage(id, "customer", null, id, at, emptyList())
         val timeline = SupportTimeline { it.toLong() }

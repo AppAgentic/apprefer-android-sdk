@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">Lopeta julkinen käyttö</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Valitsemasi kuva tai video</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Ilmoita, kun saan vastauksen</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Kun vastaamme</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Vastaukset näkyvät aina täällä chatissa.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Lähetä ilmoitus</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Ilmoitus kertoo vain, että olet saanut vastauksen. Sen sisältöä ei näytetä.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Ilmoitukset eivät ole käytössä. Avaa asetukset napauttamalla.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Tämä keskustelu ei ole saatavilla täällä.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Yritä uudelleen</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Lähetä sähköpostia, jos en huomaa vastausta</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Sähköpostimuistutukset ovat käytössä</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Poista käytöstä</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Syötä sähköpostitse lähettämämme koodi</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Lähetämme sähköpostiisi 6-numeroisen koodin varmistaaksemme, että osoite on sinun.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Sähköpostiosoitteesi</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Lähetä koodi</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Syötä sähköpostitse lähettämämme 6-numeroinen koodi. Se on voimassa 10 minuuttia.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6-numeroinen koodi</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Vahvista</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Käytä toista osoitetta</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Tarkista sähköpostiosoite.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Emme voi lähettää sähköpostia tähän osoitteeseen.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Koodi ei toiminut. Tarkista se ja yritä uudelleen.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Koodi ei ole enää voimassa. Pyydä uusi koodi.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Vastaukset sähköpostitse</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Peruuta</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Vastaukset eivät ehkä juuri nyt tule perille sähköpostitse</string>
 </resources>

@@ -30,6 +30,36 @@ internal data class SupportPending(
     }
 }
 
+/**
+ * What was typed or picked in a conversation and not sent, kept while another screen shows, so
+ * opening another conversation never loses it or moves it there.
+ */
+internal class SupportThreadDrafts {
+    class Draft(val text: String, val images: List<ByteArray>)
+    private val kept = LinkedHashMap<String, Draft>()
+
+    fun keep(conversationId: String?, text: String, images: List<ByteArray>) {
+        if (conversationId == null) return
+        kept.remove(conversationId)
+        if (text.isBlank() && images.isEmpty()) return
+        kept[conversationId] = Draft(text, images.toList())
+        while (kept.size > MAX) kept.remove(kept.keys.first())
+    }
+    fun take(conversationId: String?): Draft? = conversationId?.let { kept.remove(it) }
+    fun clear() = kept.clear()
+
+    fun write(out: DataOutputStream) {
+        out.writeInt(kept.size)
+        kept.forEach { (id, draft) -> SupportPending(id, draft.text, draft.images).write(out) }
+    }
+    fun read(input: DataInputStream) {
+        kept.clear()
+        val count = input.readInt(); require(count in 0..MAX)
+        repeat(count) { val saved = SupportPending.read(input); keep(saved.conversationId, saved.text, saved.images) }
+    }
+    companion object { const val MAX = 10 }
+}
+
 internal class SupportTimeline(private val timestamp: (String) -> Long) {
     val messages = mutableListOf<AppReferSupportMessage>()
     var cursor: String? = null
