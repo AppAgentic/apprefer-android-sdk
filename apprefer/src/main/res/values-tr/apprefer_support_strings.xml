@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">Herkese açık kullanımı durdur</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Seçtiğin fotoğraf veya video</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Yanıt geldiğinde bana haber ver</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Yanıt verdiğimizde</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Yanıtlar her zaman burada, sohbette görünür.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Bildirim gönder</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Bildirim yalnızca yanıt geldiğini belirtir, yanıtın içeriğini asla göstermez.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Bildirimler kapalı. Ayarlar’ı açmak için dokun.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Bu sohbete buradan erişilemiyor.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Tekrar dene</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Bir yanıtı kaçırırsam bana e-posta gönder</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">E-posta hatırlatmaları açık</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Kapat</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">E-postayla gönderdiğimiz kodu gir</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Adresin sana ait olduğunu doğrulamak için e-postayla 6 haneli bir kod göndereceğiz.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">E-posta adresin</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Kod gönder</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">E-postayla gönderdiğimiz 6 haneli kodu gir. Kod 10 dakika geçerlidir.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6 haneli kod</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Onayla</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Başka bir adres kullan</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">E-posta adresini kontrol et.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Bu adrese e-posta gönderemiyoruz.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Kod kabul edilmedi. Kodu kontrol edip tekrar dene.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Bu kod artık geçerli değil. Yeni bir kod iste.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">E-postayla yanıtlar</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Vazgeç</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Şu anda yanıtlar e-posta adresine ulaşmayabilir</string>
 </resources>

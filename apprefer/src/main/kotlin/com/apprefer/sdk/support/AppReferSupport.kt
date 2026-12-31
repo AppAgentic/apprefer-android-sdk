@@ -177,7 +177,7 @@ object AppReferSupport {
         if (initialize) configure(context)
         val api = synchronized(this) {
             client ?: SupportAPI({ supportKey ?: AppRefer.currentApiKey() }, SecureSupportStore(context), { profile(context) },
-                { deviceContext(context) }, identityCleared = { AppReferStorage(context).supportIdentityCleared }).also { client = it }
+                { deviceContext(context) }, identityCleared = { AppReferStorage(context).supportIdentityCleared }).also { it.unread.onChange = { unreadChanged() }; client = it }
         }
         if (pendingClearIdentity) applyPendingClear(context)
         return api
@@ -291,15 +291,83 @@ object AppReferSupport {
     suspend fun verifyIdentity(identityToken: String): AppReferSupportIdentityVerification =
         api(app ?: error("Configure AppRefer first")).verifyIdentity(identityToken)
 
-    /** The customer's email from identify(), for the "we'll email you" line. */
-    internal val customerEmail: String? get() = email
     suspend fun registerPushToken(token: String) { val c = app ?: error("Configure AppRefer first"); api(c).register(token) }
+    /**
+     * Whether AppRefer has this push token for the current Support session. false after the session
+     * was replaced (it expired, or another user signed in) and while an old session that still
+     * holds the token is being revoked: call [registerPushToken] again then. Sends nothing.
+     */
+    suspend fun isPushTokenRegistered(token: String): Boolean {
+        val c = app ?: error("Configure AppRefer first")
+        return withContext(Dispatchers.IO) { api(c).isPushRegistered(token) }
+    }
     suspend fun removePushToken(token: String) { val c = app ?: error("Configure AppRefer first"); api(c).remove(token) }
     fun handleNotification(data: Map<String, String>): Boolean {
         if (data["type"] != "support_reply" || app == null) return false
         open(data["conversationId"]); return true
     }
+    /**
+     * The conversation a reply notification's data names, when it looks like one of ours; null for
+     * any other notification. A tap proves nothing about ownership: check [ownsConversation]
+     * before opening it.
+     */
+    fun conversationId(data: Map<String, String?>): String? = SupportNotification.conversationId(data)
+    /**
+     * Whether the current Support session owns this conversation. Doesn't mark it read and never
+     * starts a session (false without one). Throws when it can't be confirmed.
+     */
+    suspend fun ownsConversation(conversationId: String): Boolean =
+        api(app ?: error("Configure AppRefer first")).ownsConversation(conversationId)
+
+    // MARK: Unread replies
+
     suspend fun unreadCount(): Int = app?.let { api(it).conversations().sumOf { c -> c.unread } } ?: 0
+    /**
+     * Unread replies in one conversation, read from AppRefer now; 0 when the current session
+     * doesn't own it. Check it before showing a notification yourself, because the reply may
+     * already have been read. Never starts a session or marks anything read. Throws when it
+     * can't be confirmed.
+     */
+    suspend fun unreadCount(conversationId: String): Int = api(app ?: error("Configure AppRefer first")).unreadIn(conversationId)
+    /**
+     * Unread replies as last confirmed for the current Support session, for a badge. Kept on
+     * the device, so it survives an outage or a restart; null until the server has answered once
+     * and again after reset(), clearIdentity() or an account switch.
+     */
+    val lastUnreadCount: Int? get() = app?.let { api(it).unread.total }
+    /**
+     * Reads the unread total from AppRefer. Never starts a session: someone who never opened
+     * Support has nothing unread. Throws when it can't be confirmed; [lastUnreadCount] is kept.
+     */
+    suspend fun refreshUnreadCount(): Int = api(app ?: error("Configure AppRefer first")).refreshUnread()
+    /** Runs on the main thread after [lastUnreadCount] changes, also when the chat reads a reply. Read the value there. */
+    @Volatile var onUnreadChange: (() -> Unit)? = null
+    private fun unreadChanged() { android.os.Handler(android.os.Looper.getMainLooper()).post { onUnreadChange?.invoke() } }
+
+    // MARK: Emailed replies
+
+    /**
+     * Whether unread replies can also be emailed to this customer. The chat offers the choice by
+     * itself when the server allows it; use these only to build your own screen. The address is
+     * never returned, and an address from [identify] is never used without the customer's code.
+     */
+    suspend fun replyEmail(): AppReferSupportReplyEmail = api(app ?: error("Configure AppRefer first")).replyEmail()
+    /** Emails a 6-digit code to the address the customer typed. */
+    suspend fun requestReplyEmail(email: String): AppReferSupportReplyEmail =
+        api(app ?: error("Configure AppRefer first")).changeReplyEmail(mapOf("action" to "request", "email" to email.trim()))
+    suspend fun confirmReplyEmail(code: String): AppReferSupportReplyEmail =
+        api(app ?: error("Configure AppRefer first")).changeReplyEmail(mapOf("action" to "confirm", "code" to code.trim()))
+    /** Turns emailed replies off, or cancels a code that hasn't been confirmed. */
+    suspend fun disableReplyEmail(): AppReferSupportReplyEmail =
+        api(app ?: error("Configure AppRefer first")).changeReplyEmail(mapOf("action" to "disable"))
+
+    /** A reply notification can really show on this device: registered, and not switched off in the phone's settings. */
+    internal fun canAlert(context: Context): Boolean {
+        if (!api(context).pushRegistered) return false
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= 24 && !manager.areNotificationsEnabled()) return false
+        return Build.VERSION.SDK_INT < 26 || manager.getNotificationChannel("apprefer_support")?.importance != NotificationManager.IMPORTANCE_NONE
+    }
     internal fun appName(context: Context): String = context.applicationInfo.loadLabel(context.packageManager).toString()
     internal fun resolvedTitle(context: Context): String = title ?: SupportStrings.text("support.home.title", "app" to appName(context))
     /** The override, else the launcher icon (null when the app has none, so initials are shown). */

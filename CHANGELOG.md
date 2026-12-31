@@ -1,3 +1,15 @@
+## Unreleased
+
+- Support: unread replies for a badge. `lastUnreadCount` is the last total AppRefer confirmed for the current session (kept on the device through an outage or restart, null until known), `refreshUnreadCount()` reads it again without starting a session, and `onUnreadChange` runs on the main thread when it changes, also when the chat reads a reply. Cleared by `reset()`, `clearIdentity()` and an account switch. `unreadCount()` is unchanged.
+- Support: `conversationId(data)` reads a reply notification's data, and `ownsConversation(id)` says whether the current session owns that conversation, without marking it read or starting a session. Check it before opening a chat from a tap or a link.
+- Support: emailed replies. When the server allows it, a conversation offers "Email me if I miss a reply": the customer types an address, confirms a 6-digit code and can turn it off again. `replyEmail()`, `requestReplyEmail(email)`, `confirmReplyEmail(code)` and `disableReplyEmail()` are there for your own screen. The address is never filled in for them or returned.
+- Support: the line under the last message says "we'll notify you" only when an alert can really show (push is ready for this session, this device is registered and notifications are on). When that is unknown it now says the reply will appear in the chat.
+- Support: the same line says "we'll email you" only when the app can send email and the customer has confirmed an address in the chat, both read just then. An address given with `identify` no longer counts, and a failed read promises nothing.
+- Support: `isPushTokenRegistered(token)` says whether AppRefer has the push token for the current session. It turns false when the session is replaced (expired, or another user signed in): call `registerPushToken` again then. A token saved by an earlier version counts as not registered until your next `registerPushToken`.
+- Support: `unreadCount(conversationId)` reads one conversation's unread replies, so an app that shows the notification itself can skip a reply that was already read.
+- Support: `AppReferSupportView.openConversation(id)` moves an embedded chat to a conversation, `visibleConversationId` and `onConversationChange` say which one is on screen. Unsent text and photos now stay with their conversation, also after Back. An embedded view with an `id` saves and restores its screen and drafts.
+- Support: `status()` names the current support session when there is one, so readiness can depend on it. It never starts one.
+
 ## 0.16.0
 
 - A purchase started in the app sends its purchase intent (`purchase: true`). When it is a new transaction after the previous period ended, AppRefer moves ownership to that buyer, so buying again after an account switch lands on the right customer. Play's purchase listener and automatic renewals never move ownership; `restorePurchases()` can still move any purchase. Retry queues keep the intent.

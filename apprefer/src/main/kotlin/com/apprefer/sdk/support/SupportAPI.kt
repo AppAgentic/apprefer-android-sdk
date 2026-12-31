@@ -41,6 +41,7 @@ internal object SupportNetwork : SupportTransport {
 }
 private object SupportStoreDefaults {
     val revocations = java.util.Collections.synchronizedMap(java.util.WeakHashMap<SupportStore, String>())
+    val pushSessions = java.util.Collections.synchronizedMap(java.util.WeakHashMap<SupportStore, String>())
     val cleared: MutableSet<SupportStore> = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(java.util.WeakHashMap<SupportStore, Boolean>()))
 }
 internal interface SupportStore {
@@ -59,7 +60,18 @@ internal interface SupportStore {
     var pushToken: String?
         get() = null
         set(_) {}
+    /** Which session [pushToken] was registered on, as [supportSessionMark]. null: not known to be registered. */
+    var pushSession: String?
+        get() = SupportStoreDefaults.pushSessions[this]
+        set(value) { if (value == null) SupportStoreDefaults.pushSessions.remove(this) else SupportStoreDefaults.pushSessions[this] = value }
+    /** Last confirmed unread counts for the stored session ([SupportUnread]). */
+    var unread: String?
+        get() = null
+        set(_) {}
 }
+/** Names a session without keeping its token: a SHA-256 of it. */
+internal fun supportSessionMark(token: String): String =
+    java.security.MessageDigest.getInstance("SHA-256").digest(token.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
 /**
  * A failed Support request. [message] is the server's (or the SDK's) English text, for logs; the
  * chat shows its own text in the customer's language instead.
@@ -88,10 +100,25 @@ internal class SupportAPI(
     private val identityCleared: () -> Boolean = { false },
 ) {
     private val mutex = Mutex()
-    /** Help centre and status: SDK key only, no session (SupportHelp.kt). */
-    val help = SupportHelpClient(key, transport, base)
+    /** Help centre and status (SupportHelp.kt). Never starts a session. */
+    val help = SupportHelpClient(key, transport, base, session = { store.token })
+    /** Unread replies as last confirmed for the current session. */
+    val unread = SupportUnread({ store.unread }, { store.unread = it })
     /** Whether this install has registered for reply notifications. */
     val hasPushToken: Boolean get() = store.pushToken != null
+    /**
+     * The push token AppRefer accepted for the session in use now. null while it waits for an old
+     * session to be revoked, and once that session was replaced: the new one can't alert this
+     * device until the token is registered again.
+     */
+    private fun registeredPushToken(): String? = synchronized(accountLock) {
+        val push = store.pushToken
+        val session = store.token
+        push?.takeIf { session != null && store.pushSession == supportSessionMark(session) && pendingItems().none { item -> item["push"] == push } }
+    }
+    val pushRegistered: Boolean get() = registeredPushToken() != null
+    fun isPushRegistered(token: String): Boolean = registeredPushToken() == token
+    private val hasSession: Boolean get() = store.token != null
     @Volatile private var generation = 0
     private val accountLock = Any()
     private val deferredRevocations = mutableListOf<Map<String, Any?>>()
@@ -136,8 +163,9 @@ internal class SupportAPI(
         if (advance) generation++
         val old = store.token; val push = store.pushToken; val oldKey = key() ?: store.lastKey
         store.token = null; store.profile = null; store.clearedSession = false
+        unread.clear()
         if (advance) persona = null
-        if (!keepPushToken) store.pushToken = null
+        if (!keepPushToken) { store.pushToken = null; store.pushSession = null }
         if (old != null) {
             deferredRevocations.add(mapOf("token" to old, "key" to oldKey, "push" to push, "move" to (move && push != null), "createdAt" to System.currentTimeMillis(), "attempts" to 0))
             runCatching {
@@ -257,7 +285,7 @@ internal class SupportAPI(
         if (r.status !in 200..299) throw AppReferSupportException(r.status, obj["error"] as? String ?: obj["message"] as? String ?: "Something went wrong (${r.status})", obj["code"] as? String)
         return obj
     }
-    private fun dropToken() = synchronized(accountLock) { store.token = null; store.profile = null; store.clearedSession = false }
+    private fun dropToken() = synchronized(accountLock) { store.token = null; store.profile = null; store.clearedSession = false; unread.clear() }
     private fun session(): String {
         retireClearedSessionIfNeeded()
         val epoch = generation
@@ -266,22 +294,23 @@ internal class SupportAPI(
         val p = identity().toSortedMap(); val fingerprint = JsonCodec.encode(p)
         val old = store.token
         if (old != null) {
-            if (store.profile != fingerprint) { val replacement = raw("POST", "$root/session", p, old, epoch)["session"] as? String ?: error("Missing support session"); synchronized(accountLock) { check(epoch == generation) { "Support reset" }; store.token = replacement; store.profile = fingerprint; store.clearedSession = cleared } }
+            if (store.profile != fingerprint) { val replacement = raw("POST", "$root/session", p, old, epoch)["session"] as? String ?: error("Missing support session"); synchronized(accountLock) { check(epoch == generation) { "Support reset" }; store.token = replacement; store.profile = fingerprint; store.clearedSession = cleared; if (replacement != old) unread.clear() } }
             return requireNotNull(store.token)
         }
         val token = raw("POST", "$root/session", p, null, epoch)["session"] as? String ?: error("Missing support session")
-        synchronized(accountLock) { check(epoch == generation) { "Support reset" }; store.token = token; store.profile = fingerprint; store.clearedSession = cleared }
+        synchronized(accountLock) { check(epoch == generation) { "Support reset" }; store.token = token; store.profile = fingerprint; store.clearedSession = cleared; unread.clear() }
         // The key works now: old sessions queued without one (or still waiting) are revoked.
         if (synchronized(accountLock) { pendingItems().isNotEmpty() }) resumeRevocations()
         return token
     }
-    private suspend fun call(method: String, path: String, body: Map<String, Any?>? = null, epoch: Int = generation): Map<String, Any?> = withContext(Dispatchers.IO) {
+    /** [record] runs for a successful answer while the lock is held, so answers are recorded in request order and never after a reset. */
+    private suspend fun call(method: String, path: String, body: Map<String, Any?>? = null, epoch: Int = generation, record: ((Map<String, Any?>) -> Unit)? = null): Map<String, Any?> = withContext(Dispatchers.IO) {
         currentCoroutineContext().ensureActive()
         check(epoch == generation) { "Support reset" }
         mutex.withLock {
             check(epoch == generation) { "Support reset" }
             currentCoroutineContext().ensureActive()
-            try {
+            val answer = try {
                 val bearer = session()
                 check(epoch == generation) { "Support reset" }
                 raw(method, root + path, body, bearer, epoch)
@@ -292,6 +321,8 @@ internal class SupportAPI(
                 dropToken()
                 raw(method, root + path, body, session(), epoch)
             }
+            if (record != null) synchronized(accountLock) { check(epoch == generation) { "Support reset" }; record(answer) }
+            answer
         }
     }
     suspend fun syncIdentity() = withContext(Dispatchers.IO) { mutex.withLock {
@@ -341,14 +372,39 @@ internal class SupportAPI(
     @Volatile var persona: AppReferSupportPersona? = null
         private set
     suspend fun conversations(): List<AppReferSupportConversation> {
-        val epoch = generation
-        val list = call("GET", "/conversations")
-        synchronized(accountLock) { check(epoch == generation); persona = AppReferSupportPersona.from(list) }
+        val list = call("GET", "/conversations") { answer ->
+            persona = AppReferSupportPersona.from(answer)
+            unread.recordList(answer.objects("conversations").mapNotNull { c -> (c["id"] as? String)?.let { it to ((c["unread"] as? Number)?.toInt() ?: 0) } }.toMap())
+        }
         return list.objects("conversations").map { AppReferSupportConversation(it) }
     }
-    // The platform picks which store's products an offer card lists.
+    /**
+     * The unread total from the server. Never starts a session: a customer who never opened
+     * Support has nothing unread. Throws when it can't be confirmed (the last total is kept).
+     */
+    suspend fun refreshUnread(): Int = withContext(Dispatchers.IO) {
+        if (!hasSession) {
+            synchronized(accountLock) { if (!hasSession) unread.recordList(emptyMap()) }
+            return@withContext unread.total ?: 0
+        }
+        conversations().sumOf { it.unread }
+    }
+    /** Unread replies in one conversation now; 0 when the current session doesn't own it. Never starts a session or marks it read. */
+    suspend fun unreadIn(id: String): Int = withContext(Dispatchers.IO) { if (!hasSession) 0 else conversations().firstOrNull { it.id == id }?.unread ?: 0 }
+    /** Whether the current session owns this conversation, without marking it read or starting a session. */
+    suspend fun ownsConversation(id: String): Boolean = withContext(Dispatchers.IO) { hasSession && conversations().any { it.id == id } }
+    /** Emailed replies for the current session; everything off without one. */
+    suspend fun replyEmail(): AppReferSupportReplyEmail = withContext(Dispatchers.IO) {
+        if (!hasSession) AppReferSupportReplyEmail.none else AppReferSupportReplyEmail.from(call("GET", "/reply-email"))
+    }
+    /** request / confirm / disable. Sent once: a lost answer is settled by reading [replyEmail] again, never by resending. */
+    suspend fun changeReplyEmail(body: Map<String, String>, generation: Int = this.generation): AppReferSupportReplyEmail =
+        AppReferSupportReplyEmail.from(call("POST", "/reply-email", body, generation))
+    // The platform picks which store's products an offer card lists. Reading marks the thread read on the server.
     suspend fun thread(id: String, after: String? = null): SupportThread =
-        SupportThread(call("GET", "/conversations/${escape(id)}?platform=android" + (after?.let { "&after=${escape(it)}" } ?: ""))).also { persona = it.persona }
+        SupportThread(call("GET", "/conversations/${escape(id)}?platform=android" + (after?.let { "&after=${escape(it)}" } ?: "")) { answer ->
+            unread.recordRead(id, (answer.obj("conversation")["unread"] as? Number)?.toInt() ?: 0)
+        }).also { persona = it.persona }
     /**
      * Every offer card in a conversation with its state now (after a purchase, restore, sign-in,
      * catalogue change or reopening the chat), without reloading the messages.
@@ -423,8 +479,16 @@ internal class SupportAPI(
         if (holdForRevocation(token)) { resumeRevocations(); return }
         postPushToken(token)
     }
-    private suspend fun postPushToken(token: String) { val epoch = generation; call("POST", "/push-token", mapOf("platform" to "android", "token" to token, "environment" to "production")); synchronized(accountLock) { check(epoch == generation); store.pushToken = token } }
-    suspend fun remove(token: String) { val epoch = generation; call("DELETE", "/push-token", mapOf("token" to token)); synchronized(accountLock) { check(epoch == generation); store.pushToken = null } }
+    // Recorded while the request lock is held, so the mark names the session that really took the token.
+    private suspend fun postPushToken(token: String) {
+        call("POST", "/push-token", mapOf("platform" to "android", "token" to token, "environment" to "production"), record = {
+            store.pushToken = token
+            store.pushSession = store.token?.let { supportSessionMark(it) }
+        })
+    }
+    suspend fun remove(token: String) {
+        call("DELETE", "/push-token", mapOf("token" to token), record = { store.pushToken = null; store.pushSession = null })
+    }
     suspend fun upload(bytes: ByteArray, generation: Int = this.generation): String {
         check(generation == this.generation) { "Support reset" }
         val slot = call("POST", "/attachments", mapOf("contentType" to "image/jpeg", "size" to bytes.size, "name" to "screenshot.jpg"), generation)

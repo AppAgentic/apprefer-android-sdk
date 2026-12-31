@@ -340,4 +340,56 @@
     <string name="apprefer_support_testimonial_withdraw">सार्वजनिक उपयोग रोकें</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">आपकी चुनी हुई फ़ोटो या वीडियो</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">जवाब आने पर मुझे बताएँ</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">जब हम जवाब दें</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">जवाब हमेशा यहीं चैट में दिखते हैं।</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">सूचना भेजें</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">सूचना में सिर्फ़ यह दिखता है कि जवाब आया है। जवाब में क्या लिखा है, यह नहीं दिखता।</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">सूचनाएँ बंद हैं। सेटिंग खोलने के लिए टैप करें।</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">यह बातचीत यहाँ उपलब्ध नहीं है।</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">फिर से कोशिश करें</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">अगर मुझसे कोई जवाब छूट जाए तो मुझे ईमेल करें</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">ईमेल रिमाइंडर चालू हैं</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">बंद करें</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">वह कोड डालें जो हमने आपको ईमेल किया है</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">यह पक्का करने के लिए कि यह ईमेल पता आपका है, हम इस पर 6 अंकों का कोड भेजेंगे।</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">आपका ईमेल पता</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">कोड भेजें</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">ईमेल से भेजा गया 6 अंकों का कोड डालें। यह 10 मिनट तक मान्य है।</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6 अंकों का कोड</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">पुष्टि करें</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">दूसरा ईमेल पता इस्तेमाल करें</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">ईमेल पता जाँचें।</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">हम इस पते पर ईमेल नहीं भेज सकते।</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">कोड स्वीकार नहीं हुआ। इसे जाँचें और फिर से कोशिश करें।</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">यह कोड अब मान्य नहीं है। नया कोड माँगें।</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">ईमेल से जवाब</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">रद्द करें</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">हो सकता है कि अभी आपको ईमेल से जवाब न मिलें</string>
 </resources>

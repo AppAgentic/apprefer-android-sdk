@@ -344,4 +344,56 @@
     <string name="apprefer_support_testimonial_withdraw">إيقاف الاستخدام العام</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">الصورة أو الفيديو الذي اخترته</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">أخبروني عند الرد</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">عندما نردّ</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">تظهر الردود دائمًا هنا في الدردشة.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">إرسال إشعار</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">يخبرك الإشعار بوصول رد من دون عرض محتواه.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">الإشعارات متوقفة. اضغط لفتح الإعدادات.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">هذه المحادثة غير متاحة هنا.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">إعادة المحاولة</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">راسلوني بالبريد الإلكتروني إذا فاتني رد</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">التذكيرات بالبريد الإلكتروني مفعّلة</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">إيقاف</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">أدخل الرمز الذي أرسلناه إلى بريدك الإلكتروني</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">سنرسل إليك رمزًا من 6 أرقام بالبريد الإلكتروني للتأكد من أن العنوان يخصك.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">عنوان بريدك الإلكتروني</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">إرسال الرمز</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني. الرمز صالح لمدة 10 دقائق.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">رمز من 6 أرقام</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">تأكيد</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">استخدام عنوان آخر</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">تحقق من عنوان البريد الإلكتروني.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">لا يمكننا إرسال بريد إلكتروني إلى هذا العنوان.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">لم يُقبل الرمز. تحقق منه وحاول مرة أخرى.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">لم يعد الرمز صالحًا. اطلب رمزًا جديدًا.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">الردود بالبريد الإلكتروني</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">إلغاء</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">قد لا تصلك الردود عبر البريد الإلكتروني حاليًا</string>
 </resources>

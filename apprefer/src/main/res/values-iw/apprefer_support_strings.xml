@@ -341,4 +341,56 @@
     <string name="apprefer_support_testimonial_withdraw">הפסקת שימוש פומבי</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">התמונה או הסרטון שבחרתם</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">עדכנו אותי כשתענו</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">כשנענה</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">התשובות תמיד מופיעות כאן בצ׳אט.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">שליחת התראה</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">ההתראה רק מודיעה שהתקבלה תשובה, בלי להציג את התוכן שלה.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">ההתראות כבויות. לחיצה כאן תפתח את ההגדרות.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">השיחה הזו לא זמינה כאן.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">ניסיון נוסף</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">שלחו לי מייל אם פספסתי תשובה</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">תזכורות במייל מופעלות</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">כיבוי</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">יש להזין את הקוד ששלחנו במייל</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">נשלח לך קוד בן 6 ספרות במייל כדי לוודא שכתובת המייל שייכת לך.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">כתובת המייל שלך</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">שליחת קוד</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">יש להזין את הקוד בן 6 הספרות ששלחנו במייל. הקוד תקף ל־10 דקות.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">קוד בן 6 ספרות</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">אישור</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">שימוש בכתובת אחרת</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">כדאי לבדוק את כתובת המייל.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">אין לנו אפשרות לשלוח מייל לכתובת הזו.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">הקוד לא התקבל. כדאי לבדוק אותו ולנסות שוב.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">הקוד כבר לא תקף. יש לבקש קוד חדש.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">תשובות במייל</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">ביטול</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">ייתכן שכרגע לא יגיעו אליך תשובות במייל</string>
 </resources>

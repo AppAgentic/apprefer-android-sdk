@@ -339,4 +339,56 @@
     <string name="apprefer_support_testimonial_withdraw">公開利用を停止</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">選択した写真または動画</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">返信が届いたら知らせる</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">返信が届いたとき</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">返信はいつでもこのチャットで確認できます。</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">通知を送る</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">返信が届いたことだけをお知らせします。返信内容は表示されません。</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">通知はオフです。タップして設定を開きます。</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">この会話はここでは表示できません。</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">もう一度試す</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">返信を見逃したらメールで知らせる</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">メールでのリマインダーはオンです</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">オフにする</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">メールでお送りしたコードを入力してください</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">ご本人のメールアドレスであることを確認するため、6桁のコードをメールでお送りします。</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">メールアドレス</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">コードを送信</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">メールでお送りした6桁のコードを入力してください。コードは10分間有効です。</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">6桁のコード</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">確認</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">別のメールアドレスを使う</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">メールアドレスを確認してください。</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">このアドレスにはメールを送信できません。</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">コードが認証されませんでした。確認してもう一度お試しください。</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">このコードは無効になりました。新しいコードをリクエストしてください。</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">メールでの返信</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">キャンセル</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">現在、返信がメールで届かない場合があります</string>
 </resources>

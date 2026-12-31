@@ -342,4 +342,56 @@
     <string name="apprefer_support_testimonial_withdraw">Остановить публичное использование</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Выбранное фото или видео</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Сообщите мне, когда ответите</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Когда мы ответим</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Ответы всегда появляются здесь, в чате.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Отправить уведомление</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Уведомление сообщит о новом ответе, но не покажет его текст.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Уведомления отключены. Нажмите, чтобы открыть настройки.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Этот чат здесь недоступен.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Повторить попытку</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Напишите мне на почту, если я пропущу ответ</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Напоминания по электронной почте включены</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Отключить</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Введите код из нашего письма</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Мы отправим на почту шестизначный код, чтобы убедиться, что адрес принадлежит вам.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Ваш адрес электронной почты</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Отправить код</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Введите шестизначный код из нашего письма. Он действует 10 минут.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Шестизначный код</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Подтвердить</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Использовать другой адрес</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Проверьте адрес электронной почты.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Мы не можем отправить письмо на этот адрес.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Код не подошёл. Проверьте его и попробуйте ещё раз.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Этот код больше не действует. Запросите новый.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Ответы по электронной почте</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Отмена</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Сейчас ответы могут не доходить до вас по электронной почте</string>
 </resources>

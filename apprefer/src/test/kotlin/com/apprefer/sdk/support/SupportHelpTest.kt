@@ -320,12 +320,16 @@ class SupportHelpTest {
         fun status(push: Boolean, email: Boolean) = AppReferSupportStatus(
             AppReferSupportStatus.Push(AppReferSupportStatus.PushChannel(false, null), AppReferSupportStatus.PushChannel(push, if (push) true else null)),
             AppReferSupportStatus.Email(configured = email, receivesReplies = email), 0)
-        assertEquals("unknown keeps the old line", SupportReplyNotice.PUSH, SupportReplyNotice.choose(null, hasPushToken = false, hasEmail = false))
-        assertEquals(SupportReplyNotice.PUSH, SupportReplyNotice.choose(status(true, true), hasPushToken = true, hasEmail = true))
-        assertEquals("the app never registered for push", SupportReplyNotice.EMAIL, SupportReplyNotice.choose(status(true, true), hasPushToken = false, hasEmail = true))
-        assertEquals(SupportReplyNotice.EMAIL, SupportReplyNotice.choose(status(false, true), hasPushToken = true, hasEmail = true))
-        assertEquals(SupportReplyNotice.IN_APP, SupportReplyNotice.choose(status(false, true), hasPushToken = true, hasEmail = false))
-        assertEquals(SupportReplyNotice.IN_APP, SupportReplyNotice.choose(status(false, false), hasPushToken = false, hasEmail = true))
+        val confirmed = AppReferSupportReplyEmail(available = true, enabled = true, pending = false)
+        assertEquals("unknown promises nothing", SupportReplyNotice.IN_APP, SupportReplyNotice.choose(null, canAlert = true, replyEmail = confirmed))
+        assertEquals(SupportReplyNotice.PUSH, SupportReplyNotice.choose(status(true, true), canAlert = true, replyEmail = confirmed))
+        assertEquals("this device can't show an alert", SupportReplyNotice.EMAIL, SupportReplyNotice.choose(status(true, true), canAlert = false, replyEmail = confirmed))
+        assertEquals(SupportReplyNotice.EMAIL, SupportReplyNotice.choose(status(false, true), canAlert = true, replyEmail = confirmed))
+        assertEquals("the choice couldn't be read, whatever it was before", SupportReplyNotice.IN_APP, SupportReplyNotice.choose(status(false, true), canAlert = true, replyEmail = null))
+        assertEquals("the app can't send email", SupportReplyNotice.IN_APP, SupportReplyNotice.choose(status(false, false), canAlert = false, replyEmail = confirmed))
+        for (unsure in listOf(AppReferSupportReplyEmail.none, confirmed.copy(available = false), confirmed.copy(enabled = false), AppReferSupportReplyEmail(available = true, enabled = false, pending = true))) {
+            assertEquals("$unsure", SupportReplyNotice.IN_APP, SupportReplyNotice.choose(status(false, true), canAlert = false, replyEmail = unsure))
+        }
         assertEquals("Sent · we'll email you when the team replies", SupportReplyNotice.EMAIL.text(null))
         assertEquals("Sent 12:30 · the team's reply will appear here", SupportReplyNotice.IN_APP.text("12:30"))
     }

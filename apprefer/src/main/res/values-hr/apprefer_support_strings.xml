@@ -341,4 +341,56 @@
     <string name="apprefer_support_testimonial_withdraw">Zaustavi javnu upotrebu</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Odabrana fotografija ili video</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Javite mi kad odgovorite</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Kad odgovorimo</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Odgovori se uvijek prikazuju ovdje u chatu.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Pošalji obavijest</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Obavijest samo javlja da je stigao odgovor, bez prikaza sadržaja.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Obavijesti su isključene. Dodirni za otvaranje postavki.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Ovaj razgovor ovdje nije dostupan.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Pokušaj ponovno</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Pošaljite mi e-poruku ako propustim odgovor</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Uključeni su podsjetnici e-poštom</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Isključi</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Unesi kod koji smo ti poslali e-poštom</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">E-poštom ćemo ti poslati šesteroznamenkasti kod kako bismo provjerili je li adresa tvoja.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Tvoja adresa e-pošte</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Pošalji kod</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Unesi šesteroznamenkasti kod koji smo ti poslali e-poštom. Vrijedi 10 minuta.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Šesteroznamenkasti kod</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Potvrdi</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Upotrijebi drugu adresu</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Provjeri adresu e-pošte.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Ne možemo poslati e-poruku na tu adresu.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Kod nije prihvaćen. Provjeri ga i pokušaj ponovno.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Ovaj kod više ne vrijedi. Zatraži novi.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Odgovori e-poštom</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Odustani</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Možda trenutačno nećeš primati odgovore e-poštom</string>
 </resources>

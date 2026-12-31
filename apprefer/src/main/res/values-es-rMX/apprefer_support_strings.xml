@@ -341,4 +341,56 @@
     <string name="apprefer_support_testimonial_withdraw">Detener el uso público</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">La foto o el video que elegiste</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Avísenme cuando respondan</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Cuando respondamos</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Las respuestas siempre aparecen aquí en el chat.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Enviar una notificación</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Solo indica que tienes una respuesta, sin mostrar su contenido.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Las notificaciones están desactivadas. Toca para abrir Configuración.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Esta conversación no está disponible aquí.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Volver a intentarlo</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Envíenme un correo si se me pasa una respuesta</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Los recordatorios por correo están activados</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Desactivar</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Ingresa el código que te enviamos por correo</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Te enviaremos un código de 6 dígitos por correo para verificar que la dirección sea tuya.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Tu correo electrónico</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Enviar código</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Ingresa el código de 6 dígitos que te enviamos por correo. Es válido por 10 minutos.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Código de 6 dígitos</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Confirmar</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Usar otra dirección</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Revisa la dirección de correo electrónico.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">No podemos enviar correos a esa dirección.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">El código no funcionó. Revísalo y vuelve a intentarlo.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Ese código ya no es válido. Solicita uno nuevo.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Respuestas por correo electrónico</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Cancelar</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">Es posible que por ahora no te lleguen las respuestas por correo</string>
 </resources>

@@ -341,4 +341,56 @@
     <string name="apprefer_support_testimonial_withdraw">Oprește utilizarea publică</string>
     <!-- support.testimonial.a11y.preview: VoiceOver/TalkBack label of the preview. -->
     <string name="apprefer_support_testimonial_a11y_preview">Fotografia sau videoclipul ales</string>
+    <!-- support.alerts.offer: Native support replies -->
+    <string name="apprefer_support_alerts_offer">Anunțați-mă când răspundeți</string>
+    <!-- support.alerts.title: Native support replies -->
+    <string name="apprefer_support_alerts_title">Când răspundem</string>
+    <!-- support.alerts.always: Native support replies -->
+    <string name="apprefer_support_alerts_always">Răspunsurile apar întotdeauna aici, în chat.</string>
+    <!-- support.alerts.push: Native support replies -->
+    <string name="apprefer_support_alerts_push">Trimite o notificare</string>
+    <!-- support.alerts.push.hint: Native support replies -->
+    <string name="apprefer_support_alerts_push_hint">Notificarea te anunță că ai primit un răspuns, fără să arate conținutul acestuia.</string>
+    <!-- support.alerts.push.blocked: Native support replies -->
+    <string name="apprefer_support_alerts_push_blocked">Notificările sunt dezactivate. Atinge pentru a deschide setările.</string>
+    <!-- support.thread.gone: Native support replies -->
+    <string name="apprefer_support_thread_gone">Această conversație nu este disponibilă aici.</string>
+    <!-- support.thread.retry: Native support replies -->
+    <string name="apprefer_support_thread_retry">Încearcă din nou</string>
+    <!-- support.email.offer: Native support replies -->
+    <string name="apprefer_support_email_offer">Trimiteți-mi un e-mail dacă ratez un răspuns</string>
+    <!-- support.email.on: Native support replies -->
+    <string name="apprefer_support_email_on">Mementourile prin e-mail sunt activate</string>
+    <!-- support.email.turnOff: Native support replies -->
+    <string name="apprefer_support_email_turn_off">Dezactivează</string>
+    <!-- support.email.enterCode: Native support replies -->
+    <string name="apprefer_support_email_enter_code">Introdu codul pe care ți l-am trimis prin e-mail</string>
+    <!-- support.email.address.body: Native support replies -->
+    <string name="apprefer_support_email_address_body">Îți vom trimite prin e-mail un cod din 6 cifre pentru a verifica dacă adresa îți aparține.</string>
+    <!-- support.email.address.hint: Native support replies -->
+    <string name="apprefer_support_email_address_hint">Adresa ta de e-mail</string>
+    <!-- support.email.address.send: Native support replies -->
+    <string name="apprefer_support_email_address_send">Trimite codul</string>
+    <!-- support.email.code.body: Native support replies -->
+    <string name="apprefer_support_email_code_body">Introdu codul din 6 cifre primit prin e-mail. Este valabil 10 minute.</string>
+    <!-- support.email.code.hint: Native support replies -->
+    <string name="apprefer_support_email_code_hint">Cod din 6 cifre</string>
+    <!-- support.email.code.confirm: Native support replies -->
+    <string name="apprefer_support_email_code_confirm">Confirmă</string>
+    <!-- support.email.code.otherAddress: Native support replies -->
+    <string name="apprefer_support_email_code_other_address">Folosește altă adresă</string>
+    <!-- support.email.error.address: Native support replies -->
+    <string name="apprefer_support_email_error_address">Verifică adresa de e-mail.</string>
+    <!-- support.email.error.refused: Native support replies -->
+    <string name="apprefer_support_email_error_refused">Nu putem trimite e-mailuri la această adresă.</string>
+    <!-- support.email.error.code: Native support replies -->
+    <string name="apprefer_support_email_error_code">Codul nu a funcționat. Verifică-l și încearcă din nou.</string>
+    <!-- support.email.error.expired: Native support replies -->
+    <string name="apprefer_support_email_error_expired">Acest cod nu mai este valabil. Solicită unul nou.</string>
+    <!-- support.email.title: Native support replies -->
+    <string name="apprefer_support_email_title">Răspunsuri prin e-mail</string>
+    <!-- support.email.cancel: Native support replies -->
+    <string name="apprefer_support_email_cancel">Anulează</string>
+    <!-- support.email.unsure: Native support replies -->
+    <string name="apprefer_support_email_unsure">E posibil să nu primești momentan răspunsurile prin e-mail</string>
 </resources>
