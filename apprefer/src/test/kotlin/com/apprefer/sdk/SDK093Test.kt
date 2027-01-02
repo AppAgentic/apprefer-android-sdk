@@ -189,5 +189,5 @@ class SDK093Test {
 
     // endregion
 
-    @Test fun versionIs0131() { assertEquals("0.16.0", APPREFER_SDK_VERSION) }
+    @Test fun versionIs0131() { assertEquals("0.17.0", APPREFER_SDK_VERSION) }
 }
