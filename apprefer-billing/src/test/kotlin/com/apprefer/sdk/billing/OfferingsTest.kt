@@ -30,11 +30,11 @@ class OfferingsTest {
         assertEquals("onboarding", offerings.currentOffering("onboarding")!!.annual!!.presentedOfferingContext.placementId)
         assertNull(offerings.current!!.annual!!.presentedOfferingContext.placementId)
     }
-    private fun engine(scope: TestScope, storage: BillingStorage, play: PlayBillingGateway = object : PlayBillingGateway by FakePlay() { override suspend fun queryProductDetails(productIds: List<String>) = listOf(product()) }, transport: BillingTransport): BillingEngine = BillingEngine(
+    private fun engine(scope: TestScope, storage: BillingStorage, play: PlayBillingGateway = object : PlayBillingGateway by FakePlay() { override suspend fun queryProductDetails(productIds: List<String>) = listOf(product()) }, locale: String? = null, provider: (() -> String?)? = null, transport: BillingTransport): BillingEngine = BillingEngine(
         BillingApiClient(listOf("https://example.test"), { "pk_test" }, transport, keyWaitAttempts = 0),
         storage, PendingPurchaseQueue(File(storage.directory, "pending.json")), RejectedPurchaseLog(File(storage.directory,"rejected.json")),
         play,
-        BillingEngine.Options(), null, { null }, BillingLogger(), StandardTestDispatcher(scope.testScheduler), scope, { NOW },
+        BillingEngine.Options(paywallLocale = locale, paywallLocaleProvider = provider), null, { null }, BillingLogger(), StandardTestDispatcher(scope.testScheduler), scope, { NOW },
     )
     @Test fun concurrentCallsShareOneRequestAndFreshCache() = runTest {
         val storage = newStorage(); var requests = 0
@@ -50,6 +50,31 @@ class OfferingsTest {
         val cached = restarted.offerings(AppReferBilling.FetchPolicy.FETCH_CURRENT)
         assertEquals("year", cached.current!!.annual!!.storeProduct.productId)
         assertEquals("exp", body!!.getJSONObject("known").getString("experimentId"))
+    }
+    @Test fun appLanguageScopesRequestsAndDiskCache() = runTest {
+        val storage = newStorage()
+        val sent = mutableListOf<String>()
+        for (language in listOf("fr-CA", "fr-CA", "ja")) {
+            engine(this, storage, locale = language) {
+                sent.add(JSONObject(it.body!!).getString("locale"))
+                BillingHttpResponse(200, response)
+            }.offerings()
+        }
+        assertEquals(listOf("fr-CA", "ja"), sent)
+    }
+    @Test fun languageSwitchInProcessDropsPreviousVariantAndCache() = runTest {
+        var language = "fr-CA"
+        val sent = mutableListOf<JSONObject>()
+        val e = engine(this, newStorage(), provider = { language }) {
+            sent.add(JSONObject(it.body!!))
+            BillingHttpResponse(200, response)
+        }
+        e.offerings()
+        language = "de"
+        e.offerings()
+        e.offerings()
+        assertEquals(listOf("fr-CA", "de"), sent.map { it.getString("locale") })
+        assertEquals(false, sent.last().has("known"))
     }
     @Test fun noCacheThrowsSdkError() = runTest {
         try { engine(this, newStorage()) { throw AppReferBillingException.Network("offline") }.offerings(); fail("expected error") } catch (_: AppReferBillingException.Network) {}

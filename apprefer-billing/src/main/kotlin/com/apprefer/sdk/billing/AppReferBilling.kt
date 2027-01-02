@@ -125,6 +125,8 @@ object AppReferBilling {
         debug: Boolean = false,
         logLevel: Int = 1,
         environment: BillingEnvironment? = null,
+        paywallLocale: String? = null,
+        paywallLocaleProvider: (() -> String?)? = null,
     ) {
         val logger = BillingLogger(debug, logLevel)
         val appContext = context.applicationContext
@@ -150,6 +152,8 @@ object AppReferBilling {
                     automaticScope = automaticScope,
                     productEntitlements = entitlementsByProduct,
                     defaultEntitlement = defaultEntitlement,
+                    paywallLocale = paywallLocale,
+                    paywallLocaleProvider = paywallLocaleProvider,
                     consumableProductIds = consumableProductIds,
                 ),
                 appUserId = appUserId,

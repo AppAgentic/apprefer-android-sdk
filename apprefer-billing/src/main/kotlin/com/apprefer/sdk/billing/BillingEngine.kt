@@ -50,6 +50,8 @@ internal class BillingEngine(
         val cacheTtlMillis: Long = 5 * 60 * 1000L,
         val environment: (() -> BillingEnvironment?)? = null,
         val automaticScope: AutomaticBillingScope? = null,
+        val paywallLocale: String? = null,
+        val paywallLocaleProvider: (() -> String?)? = null,
     )
 
     /** What `purchase` returns; mapped to `AppReferBilling.PurchaseResult`. */
@@ -64,7 +66,17 @@ internal class BillingEngine(
     private var offeringPolicy: AppReferBilling.FetchPolicy? = null
     private var offeringGeneration = 0
     private var offeringsInvalidated = false
+    private var activePaywallLocale: String? = options.paywallLocale
     suspend fun offerings(policy: AppReferBilling.FetchPolicy = AppReferBilling.FetchPolicy.CACHED_OR_FETCHED): AppReferOfferings = withContext(dispatcher) {
+        // AppCompat can change the app language without restarting the billing process.
+        val locale = options.paywallLocaleProvider?.invoke() ?: options.paywallLocale
+        if (locale != activePaywallLocale) {
+            activePaywallLocale = locale
+            offeringGeneration++
+            offeringRequest = null
+            offeringsCache.clear()
+            offeringsInvalidated = false
+        }
         val running = offeringRequest
         if (running != null && (offeringPolicy == policy || offeringPolicy == AppReferBilling.FetchPolicy.FETCH_CURRENT)) return@withContext running.await().getOrThrow()
         val generation = offeringGeneration
@@ -72,12 +84,17 @@ internal class BillingEngine(
             val user = activeUser() ?: throw AppReferBillingException.Storage("identity unreadable")
             val bucket = storage.offeringsBucketId()
             var cached = offeringsCache[user] ?: storage.cachedOfferings(user)?.let {
-                try { val o = org.json.JSONObject(it); o.getLong("atMs") to o.getString("response") } catch (_: Exception) { null }
+                try {
+                    val o = org.json.JSONObject(it)
+                    if (o.opt("paywallLocale") != locale) null
+                    else o.getLong("atMs") to o.getString("response")
+                } catch (_: Exception) { null }
             }
             if (offeringsInvalidated || policy == AppReferBilling.FetchPolicy.FETCH_CURRENT || cached == null || now() - cached!!.first >= 300000) {
                 try {
                     val body = org.json.JSONObject().put("appUserId", user).put("bucketId", bucket).put("platform", "android")
                     kotlinx.coroutines.withTimeoutOrNull(3_000) { play.storefrontCountry() }?.let { body.put("country", it) }
+                    locale?.let { body.put("locale", it) }
                     play.appVersion()?.let { body.put("appVersion", it) }
                     cached?.let {
                         val context = org.json.JSONObject(it.second).optJSONObject("context")
@@ -90,7 +107,7 @@ internal class BillingEngine(
                     cached = now() to raw
                     if (generation == offeringGeneration) {
                         offeringsInvalidated = false
-                        storage.saveOfferings(user, org.json.JSONObject().put("atMs", cached!!.first).put("response", raw).toString())
+                        storage.saveOfferings(user, org.json.JSONObject().put("atMs", cached!!.first).put("response", raw).put("paywallLocale", locale).toString())
                     }
                 } catch (e: Exception) {
                     if (e is kotlinx.coroutines.CancellationException) throw e

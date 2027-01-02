@@ -851,3 +851,18 @@ A test key cannot select production. Do not enable sandbox in your production bu
 ### Play subscription offer selection (0.14.1)
 
 A package mapped to `product:basePlan` selects the longest free trial returned by Play for that base plan, then the lowest introductory price, else its regular base-plan token. `AppReferPackage.offerId` identifies the selected offer; null means the regular base plan. Use `product:basePlan:offerId` to pin an offer; if Play does not return it, that package is unavailable. Product-only mappings keep their package-period base-plan selection before selecting an offer. Configure store eligibility for acquisition/upgrade offers; developer-determined eligibility remains the app's responsibility. Render the selected token's pricing phases when showing purchase terms.
+
+### Paywall language
+
+Optionally pass the active app language as `paywallLocale` (a BCP 47 tag such as
+`fr-CA`) when configuring AppRefer Billing. This selects localized offering
+metadata and language audiences independently of store country. Use the app's
+resolved language. The value stays fixed for this billing instance. On a language
+change, initialize with the new tag on the next app launch. Cached offerings
+belong to the requested language. Omit this option to receive the full language
+document for local selection. Store product prices continue to come from the store.
+
+Android applications with in-process language switching can instead provide
+`paywallLocaleProvider`, a thread-safe callback returning the resolved app
+language. This Android-specific option follows AppCompat activity recreation.
+Request offerings again when the language changes and discard earlier UI results.
