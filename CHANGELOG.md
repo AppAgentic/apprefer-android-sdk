@@ -1,5 +1,6 @@
-## Unreleased
+## 0.17.0
 
+- AppRefer Billing accepts an optional `paywallLocale` (a BCP 47 tag such as `fr-CA`) so offerings return localized metadata and language audiences independently of store country. Cached offerings belong to the requested language; omit it for the full language document. `paywallLocaleProvider` is an Android-only callback for in-process language switching.
 - Support: unread replies for a badge. `lastUnreadCount` is the last total AppRefer confirmed for the current session (kept on the device through an outage or restart, null until known), `refreshUnreadCount()` reads it again without starting a session, and `onUnreadChange` runs on the main thread when it changes, also when the chat reads a reply. Cleared by `reset()`, `clearIdentity()` and an account switch. `unreadCount()` is unchanged.
 - Support: `conversationId(data)` reads a reply notification's data, and `ownsConversation(id)` says whether the current session owns that conversation, without marking it read or starting a session. Check it before opening a chat from a tap or a link.
 - Support: emailed replies. When the server allows it, a conversation offers "Email me if I miss a reply": the customer types an address, confirms a 6-digit code and can turn it off again. `replyEmail()`, `requestReplyEmail(email)`, `confirmReplyEmail(code)` and `disableReplyEmail()` are there for your own screen. The address is never filled in for them or returned.
